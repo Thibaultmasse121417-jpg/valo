@@ -74,14 +74,17 @@ function monter (p) {
     if (vid) {
       // 2e média, juste après la première photo : la vidéo occupe le même cadre et joue déjà quand on y arrive
       g.children[0].insertAdjacentHTML('afterend', `<figure class="galerie__vue galerie__vue--video" data-video="${esc(p.reference)}" role="button" tabindex="0" aria-label="Vidéo de la pièce portée">
-      <video src="${esc(vid.galerie || vid.src)}" poster="${esc(vid.poster)}" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure>`)
+      <video src="${esc(vid.galerie || vid.src)}" poster="${esc(vid.poster)}" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure>`)
       g.classList.toggle('galerie--paire', g.children.length % 2 === 0)
       // La vidéo démarre seule dès qu'elle arrive à l'écran (dernier média du défilement), muette, en boucle
       const apercu = g.querySelector('.galerie__vue--video video')
       apercu.muted = true; apercu.defaultMuted = true; apercu.playsInline = true; apercu.setAttribute('webkit-playsinline', '')
       let visible = false
       const lancer = () => { if (visible && apercu.paused) apercu.play().catch(() => {}) }
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) lancer(); else apercu.pause() }, { root: null, threshold: 0.01 }).observe(apercu)
+      new IntersectionObserver(([e]) => {
+        const arrive = e.isIntersecting && !visible; visible = e.isIntersecting
+        if (arrive) { apercu.currentTime = 0; lancer() } else if (!visible) apercu.pause()
+      }, { root: null, threshold: 0.01 }).observe(apercu)
       // Certains téléphones refusent la lecture tant qu'on n'a pas touché la page : on relance au premier geste
       for (const ev of ['touchend', 'pointerup', 'scroll']) g.addEventListener(ev, lancer, { passive: true })
       document.addEventListener('touchend', lancer, { passive: true, once: true })
