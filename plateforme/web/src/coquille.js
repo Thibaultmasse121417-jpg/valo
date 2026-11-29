@@ -31,7 +31,7 @@ const ICONE_LIRE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden=
 
 /* Vidéo promotionnelle d'une pièce : s'ouvre dans une fenêtre au clic sur la vignette */
 let fenVideo = null
-export function ouvrirVideo (ref) {
+export function ouvrirVideo (ref, plein) {
   const p = PIECES.find((x) => x.reference === ref); const v = p && videoDe(p); if (!v) return
   if (!fenVideo) {
     fenVideo = document.createElement('dialog')
@@ -44,7 +44,7 @@ export function ouvrirVideo (ref) {
     fenVideo.addEventListener('close', () => { const vid = fenVideo.querySelector('video'); vid.pause(); document.documentElement.style.overflow = '' })
   }
   const vid = fenVideo.querySelector('video')
-  vid.src = v.src; vid.poster = v.poster; vid.muted = true; vid.loop = true
+  vid.src = plein || v.src; vid.poster = v.poster; vid.muted = true; vid.loop = true
   vid.setAttribute('aria-label', `Film de la pièce : ${p.nom}`)
   const lien = fenVideo.querySelector('.fen-video__lien')
   lien.href = lienProduit(p); lien.innerHTML = `<b>${esc(p.nom)}</b><span>${prixHtml(p)}</span>`
@@ -52,8 +52,8 @@ export function ouvrirVideo (ref) {
   fenVideo.showModal(); document.documentElement.style.overflow = 'hidden'
   vid.currentTime = 0; vid.play().catch(() => {})
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-video]'); if (b) { e.preventDefault(); ouvrirVideo(b.dataset.video) } })
-document.addEventListener('keydown', (e) => { const b = e.target.closest?.('[data-video]'); if (b && b.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ouvrirVideo(b.dataset.video) } })
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-video]'); if (b) { e.preventDefault(); ouvrirVideo(b.dataset.video, b.dataset.plein) } })
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('[data-video]'); if (b && b.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ouvrirVideo(b.dataset.video, b.dataset.plein) } })
 const survol = matchMedia('(hover: hover) and (pointer: fine)').matches
 export const C = B.contenus
 export const NOMS_CAT = Object.fromEntries(B.categories.map((c) => [c.slug, c.nom]))

@@ -11,6 +11,9 @@ import imgComyxBoutique from './img/comyx-boutique.webp'
 import filmFourrure from './img/film-fourrure.mp4'
 import filmFourrureGalerie from './img/film-fourrure-galerie.mp4'
 import posFourrure from './img/film-fourrure.webp'
+import film2Fourrure from './img/film-fourrure-2.mp4'
+import film2FourrureGalerie from './img/film-fourrure-2-galerie.mp4'
+import pos2Fourrure from './img/film-fourrure-2.webp'
 import vfStudioPortee from './img/vf-0-studio-portee.webp'
 import vfStudio from './img/vf-1-studio.webp'
 import vfFace from './img/vf-2-portee-face.webp'
@@ -23,7 +26,10 @@ import { euros } from './commun.js'
 export const IMAGES = { comyxHeros: imgComyxHeros, comyxBoutique: imgComyxBoutique, fetes: imgFetes, vetements: imgVetements, accessoires: imgAccessoires, chaussures: imgChaussures, lookbook: imgLookbook, essentiels: imgEssentiels }
 // Vidéo promotionnelle de la démonstration : un seul article pour l'exemple
 export const VIDEOS = {
-  'VESTE-FOUR': { src: filmFourrure, galerie: filmFourrureGalerie, poster: posFourrure }
+  'VESTE-FOUR': {
+    src: filmFourrure, galerie: filmFourrureGalerie, poster: posFourrure,
+    fin: { src: film2Fourrure, galerie: film2FourrureGalerie, poster: pos2Fourrure }
+  }
 }
 // Série photo de l'exemple (campagne « pierre et lumière dorée ») : studio, portée de face, profil, dos, matière, éditorial ;
 // la vidéo vient en dernier. La première photo remplace celle du catalogue sur la fiche uniquement.

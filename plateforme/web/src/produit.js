@@ -72,22 +72,25 @@ function monter (p) {
       ${v.length > 1 ? `<figcaption>${esc(x.nom)}</figcaption>` : ''}</figure>`).join('')
     const vid = sel.c === 0 && videoDe(p)
     if (vid) {
-      // 2e média, juste après la première photo : la vidéo occupe le même cadre et joue déjà quand on y arrive
-      g.children[0].insertAdjacentHTML('afterend', `<figure class="galerie__vue galerie__vue--video" data-video="${esc(p.reference)}" role="button" tabindex="0" aria-label="Vidéo de la pièce portée">
-      <video src="${esc(vid.galerie || vid.src)}" poster="${esc(vid.poster)}" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure>`)
+      // Vidéos dans le même cadre que les photos, sans bouton : la 1re juste après la première photo, la 2e (facultative) à la fin
+      const tuile = (src, poster, plein) => `<figure class="galerie__vue galerie__vue--video" data-video="${esc(p.reference)}"${plein ? ` data-plein="${esc(plein)}"` : ''} role="button" tabindex="0" aria-label="Vidéo de la pièce portée">
+      <video src="${esc(src)}" poster="${esc(poster)}" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure>`
+      g.children[0].insertAdjacentHTML('afterend', tuile(vid.galerie || vid.src, vid.poster))
+      if (vid.fin) g.insertAdjacentHTML('beforeend', tuile(vid.fin.galerie || vid.fin.src, vid.fin.poster, vid.fin.src))
       g.classList.toggle('galerie--paire', g.children.length % 2 === 0)
-      // La vidéo démarre seule dès qu'elle arrive à l'écran (dernier média du défilement), muette, en boucle
-      const apercu = g.querySelector('.galerie__vue--video video')
-      apercu.muted = true; apercu.defaultMuted = true; apercu.playsInline = true; apercu.setAttribute('webkit-playsinline', '')
-      let visible = false
-      const lancer = () => { if (visible && apercu.paused) apercu.play().catch(() => {}) }
-      new IntersectionObserver(([e]) => {
-        const arrive = e.isIntersecting && !visible; visible = e.isIntersecting
-        if (arrive) { apercu.currentTime = 0; lancer() } else if (!visible) apercu.pause()
-      }, { root: null, threshold: 0.01 }).observe(apercu)
-      // Certains téléphones refusent la lecture tant qu'on n'a pas touché la page : on relance au premier geste
-      for (const ev of ['touchend', 'pointerup', 'scroll']) g.addEventListener(ev, lancer, { passive: true })
-      document.addEventListener('touchend', lancer, { passive: true, once: true })
+      // Chaque vidéo repart du début et démarre seule dès qu'elle apparaît, muette, en boucle
+      for (const apercu of g.querySelectorAll('.galerie__vue--video video')) {
+        apercu.muted = true; apercu.defaultMuted = true; apercu.playsInline = true; apercu.setAttribute('webkit-playsinline', '')
+        let visible = false
+        const lancer = () => { if (visible && apercu.paused) apercu.play().catch(() => {}) }
+        new IntersectionObserver(([e]) => {
+          const arrive = e.isIntersecting && !visible; visible = e.isIntersecting
+          if (arrive) { apercu.currentTime = 0; lancer() } else if (!visible) apercu.pause()
+        }, { root: null, threshold: 0.01 }).observe(apercu)
+        // Certains téléphones refusent la lecture tant qu'on n'a pas touché la page : on relance au premier geste
+        for (const ev of ['touchend', 'pointerup', 'scroll']) g.addEventListener(ev, lancer, { passive: true })
+        document.addEventListener('touchend', lancer, { passive: true, once: true })
+      }
     }
     g.scrollLeft = 0
     $('[data-galerie-pos]').textContent = g.children.length > 1 ? `1 / ${g.children.length}` : ''
