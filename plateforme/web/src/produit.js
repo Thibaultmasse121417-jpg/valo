@@ -72,16 +72,16 @@ function monter (p) {
       ${v.length > 1 ? `<figcaption>${esc(x.nom)}</figcaption>` : ''}</figure>`).join('')
     const vid = sel.c === 0 && videoDe(p)
     if (vid) {
-      g.insertAdjacentHTML('beforeend', `<figure class="galerie__vue galerie__vue--video" data-video="${esc(p.reference)}" role="button" tabindex="0" aria-label="Lire la vidéo de la pièce en grand">
-      <video src="${esc(vid.galerie || vid.src)}" poster="${esc(vid.poster)}" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
-      <span class="galerie__lire" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></figure>`)
+      // 2e média, juste après la première photo : la vidéo occupe le même cadre et joue déjà quand on y arrive
+      g.children[0].insertAdjacentHTML('afterend', `<figure class="galerie__vue galerie__vue--video" data-video="${esc(p.reference)}" role="button" tabindex="0" aria-label="Vidéo de la pièce portée">
+      <video src="${esc(vid.galerie || vid.src)}" poster="${esc(vid.poster)}" muted loop playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></figure>`)
       g.classList.toggle('galerie--paire', g.children.length % 2 === 0)
       // La vidéo démarre seule dès qu'elle arrive à l'écran (dernier média du défilement), muette, en boucle
       const apercu = g.querySelector('.galerie__vue--video video')
       apercu.muted = true; apercu.defaultMuted = true; apercu.playsInline = true; apercu.setAttribute('webkit-playsinline', '')
       let visible = false
       const lancer = () => { if (visible && apercu.paused) apercu.play().catch(() => {}) }
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) lancer(); else apercu.pause() }, { root: null, threshold: 0.5 }).observe(apercu)
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) lancer(); else apercu.pause() }, { root: null, threshold: 0.01 }).observe(apercu)
       // Certains téléphones refusent la lecture tant qu'on n'a pas touché la page : on relance au premier geste
       for (const ev of ['touchend', 'pointerup', 'scroll']) g.addEventListener(ev, lancer, { passive: true })
       document.addEventListener('touchend', lancer, { passive: true, once: true })

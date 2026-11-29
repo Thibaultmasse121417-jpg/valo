@@ -916,7 +916,7 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 .carte__video::before { content: ""; position: absolute; inset: -6px; }
 .carte__video:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .carte__video:hover { background: rgb(20 16 13 / .92); } }
-.galerie__vue--video { cursor: pointer; background: #14100d; }
+.galerie__vue--video { cursor: pointer; background: var(--sable); }
 .galerie__vue--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .galerie__lire { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgb(255 255 255 / .92); color: #14100d; font-size: 14px; white-space: nowrap; transition: transform 160ms var(--ease-out); }
 .galerie__vue--video:active .galerie__lire { transform: translateX(-50%) scale(.96); }
