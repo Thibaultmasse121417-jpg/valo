@@ -11,6 +11,7 @@ import imgComyxBoutique from './img/comyx-boutique.webp'
 import filmFourrure from './img/film-fourrure.mp4'
 import filmFourrureGalerie from './img/film-fourrure-galerie.mp4'
 import posFourrure from './img/film-fourrure.webp'
+import vfStudioPortee from './img/vf-0-studio-portee.webp'
 import vfStudio from './img/vf-1-studio.webp'
 import vfFace from './img/vf-2-portee-face.webp'
 import vfProfil from './img/vf-3-profil.webp'
@@ -28,8 +29,9 @@ export const VIDEOS = {
 // la vidéo vient en dernier. La première photo remplace celle du catalogue sur la fiche uniquement.
 export const GALERIE = {
   'VESTE-FOUR': {
-    principale: { src: vfStudio, nom: 'La veste en studio', porte: '50% 50%' },
+    principale: { src: vfStudioPortee, nom: 'Portée en studio', porte: '50% 35%' },
     suite: [
+      { src: vfStudio, nom: 'La veste en studio', porte: '50% 50%' },
       { src: vfFace, nom: 'Portée, de face', porte: '50% 30%' },
       { src: vfProfil, nom: 'Portée, de profil', porte: '50% 30%' },
       { src: vfDos, nom: 'Portée, de dos', porte: '50% 30%' },
