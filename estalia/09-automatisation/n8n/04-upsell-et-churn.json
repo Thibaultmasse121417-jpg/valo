@@ -1,0 +1,237 @@
+{
+  "name": "ESTALIA 4 — Relance abonnement + alerte churn",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "8530e5ca-b13f-4d77-8954-6227ca9e4b0f",
+      "name": "Chaque jour 9 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "filterByFormula": "=AND({Abonnement}=0, DATETIME_DIFF(TODAY(), {Livré le}, 'days')=3, NOT({Upsell envoyé}))",
+        "options": {}
+      },
+      "id": "be2443ab-6ed6-4e1f-952d-44e3a33c7c81",
+      "name": "Airtable : clients ponctuels livrés il y a 3 jours",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        -120
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $json.fields['Email client'] }}",
+        "subject": "=Une vidéo pour chaque mandat ? / A video for every listing?",
+        "emailFormat": "text",
+        "text": "=Bonjour,\n\nCombien de mandats mettez-vous en ligne ce mois-ci ?\n\nAvec l'abonnement SIGNATURE (2 films + 6 reels par mois, 1 190 € HT), chaque film revient à moins cher qu'à l'unité, avec une charte à vos couleurs et une priorité de livraison. Si vous passez à l'abonnement dans les 14 jours suivant votre première commande Fondateurs, celle-ci est déduite du premier mois.\n\nRéservez 15 minutes : {{ $env.ESTALIA_BOOKING_URL }}\n\n—\n\nHow many listings are going live this month? On the SIGNATURE plan (2 films + 6 reels/month) each film costs less than one-off, with your own style guide and priority delivery. Book 15 minutes: {{ $env.ESTALIA_BOOKING_URL }}\n\nESTALIA",
+        "options": {}
+      },
+      "id": "d7f0d1f4-8514-4b42-8f30-c6879bc940db",
+      "name": "E-mail proposition d'abonnement",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        -120
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Airtable : clients ponctuels livrés il y a 3 jours').item.json.id }}",
+            "Upsell envoyé": true
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "7f33924f-5f73-42f5-b985-e97acfa9c36d",
+      "name": "Airtable : upsell envoyé",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        -120
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "filterByFormula": "=AND({Formule}!='Ponctuel', {Statut}='Actif', DATETIME_DIFF(TODAY(), {Dernière commande}, 'days')>=21)",
+        "options": {}
+      },
+      "id": "262a8e38-358d-4128-9a0e-02bcc6dc8b3d",
+      "name": "Airtable : abonnés inactifs 21 jours",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        120
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $env.ESTALIA_OPS_EMAIL }}",
+        "subject": "=[RISQUE CHURN] {{ $json.fields['Nom'] }} — aucun fichier depuis 21 jours",
+        "emailFormat": "text",
+        "text": "=Client abonné sans nouvelle commande depuis 21 jours : {{ $json.fields['Nom'] }} ({{ $json.fields['Email'] }}). Action : appel de suivi aujourd'hui (script fidélisation, 07-vente section 14).",
+        "options": {}
+      },
+      "id": "7a7230a0-957d-428e-8b37-edc1e518494e",
+      "name": "Alerte risque de résiliation",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        120
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chaque jour 9 h": {
+      "main": [
+        [
+          {
+            "node": "Airtable : clients ponctuels livrés il y a 3 jours",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Airtable : abonnés inactifs 21 jours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : clients ponctuels livrés il y a 3 jours": {
+      "main": [
+        [
+          {
+            "node": "E-mail proposition d'abonnement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail proposition d'abonnement": {
+      "main": [
+        [
+          {
+            "node": "Airtable : upsell envoyé",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : abonnés inactifs 21 jours": {
+      "main": [
+        [
+          {
+            "node": "Alerte risque de résiliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

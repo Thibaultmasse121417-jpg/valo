@@ -1,0 +1,167 @@
+{
+  "name": "ESTALIA 3 — Livraison automatique après contrôle qualité",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "id": "dbaab2cc-2fa0-4850-b3f8-5c6b83bac95b",
+      "name": "Toutes les 30 min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "filterByFormula": "=AND({Statut}='Livré', {QA OK}=1, NOT({E-mail livraison envoyé}), {Lien livraison}!='')",
+        "options": {}
+      },
+      "id": "3782c301-c32b-432f-8ecb-3b88d63efbb0",
+      "name": "Airtable : vidéos validées à livrer",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $json.fields['Email client'] }}",
+        "subject": "=ESTALIA — Votre vidéo est prête / Your video is ready ({{ $json.fields['N° commande'] }})",
+        "emailFormat": "text",
+        "text": "=Bonjour,\n\nVotre vidéo est prête : {{ $json.fields['Lien livraison'] }}\n\nUne modification est incluse : demandez-la ici sous 7 jours, avec les minutages : {{ $env.ESTALIA_SITE_URL }}/#revision?order={{ $json.fields['N° commande'] }}\n\nComment la trouvez-vous ? Notez-la de 1 à 5 en répondant simplement à cet e-mail.\n\n—\n\nHello,\n\nYour video is ready: {{ $json.fields['Lien livraison'] }}\n\nOne revision is included — request it within 7 days with timestamps: {{ $env.ESTALIA_SITE_URL }}/#revision?order={{ $json.fields['N° commande'] }}\n\nHow do you like it? Reply with a rating from 1 to 5.\n\nESTALIA",
+        "options": {}
+      },
+      "id": "00fd1ab9-17e9-44d7-bf8c-0b5fa5b9616a",
+      "name": "E-mail de livraison",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Airtable : vidéos validées à livrer').item.json.id }}",
+            "E-mail livraison envoyé": true,
+            "Livré le": "={{ $now.toISODate() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "ce1ac880-ce3a-4eaf-9645-0db96799366b",
+      "name": "Airtable : marquer livré",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Toutes les 30 min": {
+      "main": [
+        [
+          {
+            "node": "Airtable : vidéos validées à livrer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : vidéos validées à livrer": {
+      "main": [
+        [
+          {
+            "node": "E-mail de livraison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail de livraison": {
+      "main": [
+        [
+          {
+            "node": "Airtable : marquer livré",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,155 @@
+{
+  "name": "ESTALIA 5 — Demande de démo → prospect + alertes",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "estalia-demo",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "bafa9091-60a3-4ad0-869e-866c0a1c2150",
+      "name": "Webhook : demande de démo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Prospects"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nom": "={{ $json.body.name }}",
+            "Entreprise": "={{ $json.body.company }}",
+            "Email": "={{ $json.body.email }}",
+            "Téléphone": "={{ $json.body.phone }}",
+            "Ville": "={{ $json.body.city }}",
+            "Type": "={{ $json.body.type }}",
+            "Lien annonce": "={{ $json.body.listing_url }}",
+            "Statut": "Démo demandée",
+            "Source": "Site — demande de démo",
+            "Autorisation démo": true,
+            "Langue": "={{ $json.body.lang }}"
+          },
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "9c5ace3d-afde-418c-a3ff-362852d049d6",
+      "name": "Airtable : créer le prospect",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $('Webhook : demande de démo').item.json.body.email }}",
+        "subject": "={{ $('Webhook : demande de démo').item.json.body.lang === 'en' ? 'Your ESTALIA demo is on its way' : 'Votre démo ESTALIA est en préparation' }}",
+        "emailFormat": "text",
+        "text": "={{ $('Webhook : demande de démo').item.json.body.lang === 'en' ? 'Hello,\\n\\nThank you — we are preparing your 15-second demo from the listing you sent. You will receive a private link within 24 business hours.\\n\\nTo review it together (15 min): ' + $env.ESTALIA_BOOKING_URL + '\\n\\nESTALIA' : 'Bonjour,\\n\\nMerci, nous préparons votre démo de 15 secondes à partir de l\\'annonce envoyée. Vous recevrez un lien privé sous 24 h ouvrées.\\n\\nPour la regarder ensemble (15 min) : ' + $env.ESTALIA_BOOKING_URL + '\\n\\nESTALIA' }}",
+        "options": {}
+      },
+      "id": "46765f2c-fd3d-4cd5-bf8d-42de663bfb5f",
+      "name": "Accusé de réception prospect",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        -100
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $env.ESTALIA_OPS_EMAIL }}",
+        "subject": "=[DÉMO] {{ $('Webhook : demande de démo').item.json.body.company }} — {{ $('Webhook : demande de démo').item.json.body.city }}",
+        "emailFormat": "text",
+        "text": "=Démo à produire sous 24 h (plafond de coût : 15 € IA interne, 40 € freelance si prospect ≥ 5 mandats/mois).\nAnnonce : {{ $('Webhook : demande de démo').item.json.body.listing_url }}\nMandats/mois déclarés : {{ $('Webhook : demande de démo').item.json.body.volume }}\nFiligrane « Démo ESTALIA — usage interne ». Lien privé uniquement.",
+        "options": {}
+      },
+      "id": "e7c42ec1-ae48-4d7a-8d22-3ea59624676f",
+      "name": "Alerte opérations : démo à produire",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        100
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook : demande de démo": {
+      "main": [
+        [
+          {
+            "node": "Airtable : créer le prospect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : créer le prospect": {
+      "main": [
+        [
+          {
+            "node": "Accusé de réception prospect",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alerte opérations : démo à produire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

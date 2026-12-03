@@ -1,0 +1,165 @@
+{
+  "name": "ESTALIA 2 — Brief reçu → prêt à attribuer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "estalia-brief",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "d40463a2-8711-466f-8f47-1c24230f61d9",
+      "name": "Webhook : brief client",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "filterByFormula": "={N° commande}='{{ $json.body.order_id }}'",
+        "options": {}
+      },
+      "id": "fb214490-0f60-4710-9e9d-201b43b64b8c",
+      "name": "Airtable : trouver la commande",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Statut": "Prêt à attribuer",
+            "Lien fichiers": "={{ $('Webhook : brief client').item.json.body.files_link }}",
+            "Brief": "={{ JSON.stringify($('Webhook : brief client').item.json.body, null, 2) }}",
+            "Échéance client": "={{ $now.plus(3, 'days').toISODate() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "ba18f14f-b806-4482-af1f-b1a04fae6d0e",
+      "name": "Airtable : brief reçu",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $env.ESTALIA_OPS_EMAIL }}",
+        "subject": "=[À ATTRIBUER] {{ $('Webhook : brief client').item.json.body.order_id }} — {{ $('Webhook : brief client').item.json.body.offer }}",
+        "emailFormat": "text",
+        "text": "=Commande prête à attribuer.\n\n— TEXTE À COLLER DANS LA COMMANDE FIVERR (EN) —\nProject: {{ $('Webhook : brief client').item.json.body.offer }}\nFormat: 16:9 master + 9:16 reel unless stated otherwise\nDuration: see ESTALIA brief template for this offer\nStyle: ESTALIA luxury style guide (calm pacing, warm neutral grade, thin serif titles, no 3D effects)\nTitles: {{ $('Webhook : brief client').item.json.body.titles }}\nAgent end card: {{ $('Webhook : brief client').item.json.body.agent_card }}\nMusic: licensed for client commercial use — send track name + licence\nLanguage / subtitles: {{ $('Webhook : brief client').item.json.body.language }}\nCompliance: {{ $('Webhook : brief client').item.json.body.permit_number ? 'Dubai permit / QR on end card: ' + $('Webhook : brief client').item.json.body.permit_number : 'none' }}\nFiles: {{ $('Webhook : brief client').item.json.body.files_link }}\nDeadline: 48 h\nNo watermark, no editor credit. Full commercial rights required.\n\n— Notes client (FR/EN) —\n{{ $('Webhook : brief client').item.json.body.notes }}\n\nÉtapes : 1) choisir le titulaire dans Airtable > Prestataires ; 2) passer la commande Fiverr ; 3) coller le n° de commande Fiverr dans Airtable et passer le statut à « En montage ».",
+        "options": {}
+      },
+      "id": "cea1c8c5-3b8f-46cf-a071-70606f1eeadf",
+      "name": "E-mail opérations : brief Fiverr prêt",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook : brief client": {
+      "main": [
+        [
+          {
+            "node": "Airtable : trouver la commande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : trouver la commande": {
+      "main": [
+        [
+          {
+            "node": "Airtable : brief reçu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : brief reçu": {
+      "main": [
+        [
+          {
+            "node": "E-mail opérations : brief Fiverr prêt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

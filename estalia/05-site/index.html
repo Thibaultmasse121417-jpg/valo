@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESTALIA — Films immobiliers haut de gamme</title>
+  <meta name="description" content="ESTALIA transforme les photos et rushes de vos biens en films et reels immobiliers haut de gamme, sans tournage, livrés en 72 h.">
+  <meta property="og:title" content="ESTALIA — Your images. Our cinema.">
+  <meta property="og:description" content="Luxury real estate films and reels from your existing photos and footage. No shoot, delivered in 72 hours.">
+  <meta property="og:image" content="assets/img/wide-villa.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0C'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23F5F1EA' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a href="#top" class="logo" aria-label="ESTALIA">ESTALIA</a>
+      <nav class="nav__links" aria-label="Navigation">
+        <a href="#services" data-i18n="nav.services">Prestations</a>
+        <a href="#work" data-i18n="nav.work">Démos</a>
+        <a href="#pricing" data-i18n="nav.pricing">Tarifs</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
+        <a href="#demo" class="btn btn--small" data-i18n="cta.demo">Démo gratuite</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__media" role="img" aria-label="Villa au crépuscule — visuel de démonstration"></div>
+      <div class="wrap hero__in">
+        <p class="kicker" data-i18n="hero.kicker">Studio de films immobiliers · France · Dubaï · Londres</p>
+        <h1 data-i18n="hero.title">Vos images.<br>Notre cinéma.</h1>
+        <p class="lead" data-i18n="hero.lead">Nous transformons les photos et rushes de vos biens en films et reels haut de gamme. Sans tournage. Livrés en 72 h. Un seul interlocuteur.</p>
+        <div class="hero__cta">
+          <a href="#demo" class="btn" data-i18n="hero.cta1">Recevoir une démo sur mon annonce</a>
+          <a href="#pricing" class="btn btn--ghost" data-i18n="hero.cta2">Voir les tarifs</a>
+        </div>
+        <ul class="facts">
+          <li><strong>72 h</strong><span data-i18n="facts.1">délai standard</span></li>
+          <li><strong>0</strong><span data-i18n="facts.2">tournage nécessaire</span></li>
+          <li><strong>FR · EN</strong><span data-i18n="facts.3">titres et sous-titres</span></li>
+          <li><strong>100 %</strong><span data-i18n="facts.4">musique sous licence</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="section">
+      <div class="wrap grid2">
+        <div>
+          <p class="kicker" data-i18n="why.kicker">Pourquoi</p>
+          <h2 data-i18n="why.title">Vos vendeurs choisissent l'agence qui présentera le mieux leur bien.</h2>
+        </div>
+        <div class="stack">
+          <div class="point"><h3 data-i18n="why.p1t">Des mandats mieux valorisés</h3><p data-i18n="why.p1">Un film montre au vendeur comment son bien sera présenté. C'est un argument fort en rendez-vous d'estimation.</p></div>
+          <div class="point"><h3 data-i18n="why.p2t">Une image d'agence haut de gamme</h3><p data-i18n="why.p2">Un rendu constant sur Instagram, les portails et votre site, à la hauteur des biens que vous vendez.</p></div>
+          <div class="point"><h3 data-i18n="why.p3t">Zéro gestion</h3><p data-i18n="why.p3">Vous envoyez le lien de l'annonce. Nous gérons le montage, le contrôle qualité, la musique et la conformité.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section--dark" id="services">
+      <div class="wrap">
+        <p class="kicker" data-i18n="svc.kicker">Prestations</p>
+        <h2 data-i18n="svc.title">Tout ce qu'il faut pour chaque mandat.</h2>
+        <div class="cards" id="serviceCards"></div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker" data-i18n="how.kicker">Méthode</p>
+        <h2 data-i18n="how.title">Quatre étapes, trois minutes de votre temps.</h2>
+        <ol class="steps">
+          <li><span>01</span><h3 data-i18n="how.s1t">Vous commandez</h3><p data-i18n="how.s1">Paiement en ligne ou devis. Vous recevez immédiatement le formulaire de brief.</p></li>
+          <li><span>02</span><h3 data-i18n="how.s2t">Vous envoyez vos images</h3><p data-i18n="how.s2">Lien de l'annonce, photos, rushes ou drone. Logo et coordonnées de l'agent.</p></li>
+          <li><span>03</span><h3 data-i18n="how.s3t">Nous montons et contrôlons</h3><p data-i18n="how.s3">Montage selon notre charte luxe ou la vôtre. Contrôle qualité en 15 points avant livraison.</p></li>
+          <li><span>04</span><h3 data-i18n="how.s4t">Vous publiez</h3><p data-i18n="how.s4">Versions 16:9 et 9:16 prêtes à publier. Une modification incluse.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WORK / DEMOS -->
+    <section class="section section--stone" id="work">
+      <div class="wrap">
+        <p class="kicker" data-i18n="work.kicker">Démonstrations</p>
+        <h2 data-i18n="work.title">Le rendu ESTALIA.</h2>
+        <p class="note" data-i18n="work.note">Visuels de démonstration réalisés à partir d'images générées ou sous licence, de biens fictifs. Ce ne sont pas des réalisations clients. Le meilleur exemple reste une démo sur votre propre annonce.</p>
+        <div class="gallery">
+          <figure class="g g--wide"><img src="assets/img/wide-villa.jpg" alt="" loading="lazy"><figcaption data-i18n="work.c1">Film Prestige — ouverture extérieure</figcaption></figure>
+          <figure class="g"><img src="assets/img/villa-piscine.jpg" alt="" loading="lazy"><figcaption data-i18n="work.c2">Reel 9:16 — piscine</figcaption></figure>
+          <figure class="g"><img src="assets/img/villa-salon.jpg" alt="" loading="lazy"><figcaption data-i18n="work.c3">Film Signature — séjour</figcaption></figure>
+          <figure class="g"><img src="assets/img/chateau.jpg" alt="" loading="lazy"><figcaption data-i18n="work.c4">Montage drone — domaine</figcaption></figure>
+          <figure class="g"><img src="assets/img/villa-cuisine.jpg" alt="" loading="lazy"><figcaption data-i18n="work.c5">Film IA — photos animées</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <p class="kicker" data-i18n="price.kicker">Tarifs</p>
+        <h2 data-i18n="price.title">Des prix clairs, hors taxes.</h2>
+        <div class="pricebar">
+          <div class="tabs" role="tablist">
+            <button role="tab" data-tab="subs" class="is-on" data-i18n="tab.subs">Abonnements</button>
+            <button role="tab" data-tab="unit" data-i18n="tab.unit">À l'unité</button>
+            <button role="tab" data-tab="packs" data-i18n="tab.packs">Packs</button>
+            <button role="tab" data-tab="wl" data-i18n="tab.wl">Marque blanche</button>
+            <button role="tab" data-tab="net" data-i18n="tab.net">Réseaux</button>
+          </div>
+          <label class="cur"><span data-i18n="price.currency">Devise</span>
+            <select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>AED</option></select>
+          </label>
+        </div>
+        <div class="plans" id="plans"></div>
+        <p class="note" data-i18n="price.note">Prix hors taxes. TVA appliquée selon votre pays d'établissement. Délais en jours ouvrés à réception des fichiers complets.</p>
+      </div>
+    </section>
+
+    <!-- FOUNDERS OFFER -->
+    <section class="section section--dark" id="founders">
+      <div class="wrap grid2">
+        <div>
+          <p class="kicker" data-i18n="fo.kicker">Programme Fondateurs · 20 places · jusqu'au 31 mars 2027</p>
+          <h2 data-i18n="fo.title">Commencez sans risque.</h2>
+        </div>
+        <div>
+          <ul class="checks">
+            <li data-i18n="fo.l1">Démo offerte : un reel de 15 s réalisé sur l'une de vos annonces, avec votre autorisation.</li>
+            <li data-i18n="fo.l2">Pack Lancement de mandat à prix Fondateurs pour votre première commande.</li>
+            <li data-i18n="fo.l3">Première vidéo refaite ou remboursée si elle ne vous convient pas.</li>
+            <li data-i18n="fo.l4">Montant déduit de votre premier mois si vous passez à l'abonnement sous 14 jours.</li>
+            <li data-i18n="fo.l5">Tarif d'abonnement bloqué pendant 12 mois.</li>
+          </ul>
+          <div class="hero__cta">
+            <a href="#demo" class="btn btn--light" data-i18n="fo.cta">Demander ma démo</a>
+            <button class="btn btn--ghost-light" data-buy="founders" data-i18n="fo.cta2">Commander le pack Fondateurs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO / ORDER FORM -->
+    <section class="section" id="demo">
+      <div class="wrap grid2">
+        <div>
+          <p class="kicker" data-i18n="form.kicker">Démarrer</p>
+          <h2 data-i18n="form.title">Une démo sur votre annonce, sous 24 h.</h2>
+          <p data-i18n="form.lead">Indiquez le lien d'une annonce. Nous en faisons un reel de 15 secondes, gratuit et privé. Vous pouvez aussi demander un devis ou passer commande.</p>
+          <div class="book" id="bookBox" hidden>
+            <p data-i18n="form.book">Vous préférez en parler directement ?</p>
+            <a class="btn btn--ghost" id="bookBtn" target="_blank" rel="noopener" data-i18n="form.bookcta">Réserver 15 minutes</a>
+          </div>
+        </div>
+        <form class="form" id="demoForm" novalidate>
+          <input type="hidden" name="lang" value="fr">
+          <input type="hidden" name="form" value="demo">
+          <label><span data-i18n="f.intent">Je souhaite</span>
+            <select name="intent" id="intent">
+              <option value="demo" data-i18n="f.i1">Une démo gratuite sur mon annonce</option>
+              <option value="order" data-i18n="f.i2">Commander une prestation</option>
+              <option value="quote" data-i18n="f.i3">Un devis (réseau, promoteur, volume)</option>
+              <option value="whitelabel" data-i18n="f.i4">Tester la marque blanche (photographe / vidéaste)</option>
+            </select>
+          </label>
+          <label id="offerRow" hidden><span data-i18n="f.offer">Offre</span><input name="offer" id="offerField" type="text"></label>
+          <div class="row2">
+            <label><span data-i18n="f.name">Nom</span><input name="name" required autocomplete="name"></label>
+            <label><span data-i18n="f.company">Agence / société</span><input name="company" required autocomplete="organization"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i18n="f.email">E-mail professionnel</span><input name="email" type="email" required autocomplete="email"></label>
+            <label><span data-i18n="f.phone">Téléphone (facultatif)</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i18n="f.city">Ville</span><input name="city" required></label>
+            <label><span data-i18n="f.type">Vous êtes</span>
+              <select name="type">
+                <option data-i18n="f.t1">Agence immobilière</option>
+                <option data-i18n="f.t2">Agent indépendant</option>
+                <option data-i18n="f.t3">Promoteur</option>
+                <option data-i18n="f.t4">Photographe / vidéaste</option>
+                <option data-i18n="f.t5">Gestion locative haut de gamme</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i18n="f.listing">Lien d'une annonce</span><input name="listing_url" type="url" placeholder="https://"></label>
+          <label><span data-i18n="f.volume">Nouveaux mandats (ou vidéos) par mois</span>
+            <select name="volume"><option>1–3</option><option>4–10</option><option>11–30</option><option>30+</option></select>
+          </label>
+          <label><span data-i18n="f.msg">Message (facultatif)</span><textarea name="message" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="permission" value="yes" required><span data-i18n="f.perm">J'autorise ESTALIA à utiliser les visuels de cette annonce pour réaliser une démo privée, non publiée.</span></label>
+          <button class="btn" type="submit" data-i18n="f.submit">Envoyer</button>
+          <p class="small" data-i18n="f.privacy">Vos données servent uniquement à répondre à votre demande. Voir la politique de confidentialité.</p>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- BRIEF (after payment) -->
+    <section class="section section--stone" id="brief">
+      <div class="wrap grid2">
+        <div>
+          <p class="kicker" data-i18n="b.kicker">Clients</p>
+          <h2 data-i18n="b.title">Brief et dépôt des fichiers.</h2>
+          <p data-i18n="b.lead">Après votre paiement, remplissez ce formulaire. Le délai de livraison démarre à réception des fichiers complets.</p>
+          <p id="portalBox" hidden><a id="portalBtn" class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="b.portal">Espace client : factures et abonnement</a></p>
+        </div>
+        <form class="form" id="briefForm" novalidate>
+          <input type="hidden" name="lang" value="fr">
+          <input type="hidden" name="form" value="brief">
+          <div class="row2">
+            <label><span data-i18n="b.order">N° de commande</span><input name="order_id" id="orderId" required></label>
+            <label><span data-i18n="b.offer">Offre</span><input name="offer" required></label>
+          </div>
+          <label><span data-i18n="f.listing">Lien d'une annonce</span><input name="listing_url" type="url" placeholder="https://"></label>
+          <label><span data-i18n="b.files">Lien vers vos fichiers (Drive, Dropbox, WeTransfer)</span><input name="files_link" type="url" required placeholder="https://"></label>
+          <label><span data-i18n="b.titles">Titres et 3 points forts du bien</span><textarea name="titles" rows="2"></textarea></label>
+          <label><span data-i18n="b.card">Carton final : agent, téléphone, site</span><input name="agent_card"></label>
+          <div class="row2">
+            <label><span data-i18n="b.lang">Langue des titres / sous-titres</span><input name="language" placeholder="FR / EN"></label>
+            <label><span data-i18n="b.permit">N° de permis / QR (Dubaï)</span><input name="permit_number"></label>
+          </div>
+          <label><span data-i18n="b.notes">Ambiance, musique, références, à éviter</span><textarea name="notes" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="rights" value="yes" required><span data-i18n="b.rights">Je confirme détenir les droits sur les fichiers transmis (photographe, vendeur, personnes visibles).</span></label>
+          <label class="check"><input type="checkbox" name="ai_allowed" value="yes"><span data-i18n="b.ai">J'autorise l'animation des photos par IA (une mention discrète est ajoutée).</span></label>
+          <label class="check"><input type="checkbox" name="portfolio" value="yes"><span data-i18n="b.portfolio">ESTALIA peut montrer la vidéo dans son portfolio après publication.</span></label>
+          <button class="btn" type="submit" data-i18n="b.submit">Envoyer le brief</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="kicker">FAQ</p>
+        <h2 data-i18n="faq.title">Questions fréquentes.</h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section--dark final">
+      <div class="wrap">
+        <h2 data-i18n="final.title">Votre prochain mandat mérite un film.</h2>
+        <a href="#demo" class="btn btn--light" data-i18n="cta.demo">Démo gratuite</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div>
+        <div class="logo">ESTALIA</div>
+        <p data-i18n="foot.tag">Films et reels immobiliers haut de gamme, sans tournage.</p>
+      </div>
+      <div class="foot__links">
+        <a href="legal.html" data-i18n="foot.legal">Mentions légales & CGV</a>
+        <a href="legal.html#privacy" data-i18n="foot.privacy">Confidentialité</a>
+        <a id="mailLink" href="#"></a>
+      </div>
+      <p class="small" data-i18n="foot.ai">Certaines séquences peuvent être animées par IA ; elles sont alors signalées. Nous ne modifions jamais les caractéristiques d'un bien.</p>
+    </div>
+  </footer>
+
+  <div class="mbar"><a href="#demo" class="btn" data-i18n="cta.demo">Démo gratuite</a></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

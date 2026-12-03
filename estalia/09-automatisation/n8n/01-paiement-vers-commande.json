@@ -1,0 +1,207 @@
+{
+  "name": "ESTALIA 1 — Paiement Stripe → commande + intégration",
+  "nodes": [
+    {
+      "parameters": {
+        "events": [
+          "checkout.session.completed"
+        ]
+      },
+      "id": "3c8a188e-6599-4262-af07-bd1805b11d31",
+      "name": "Stripe : paiement reçu",
+      "type": "n8n-nodes-base.stripeTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "stripeApi": {
+          "id": "",
+          "name": "Stripe ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9cd8becf-206e-4826-b35f-93302e39e126",
+              "name": "order_id",
+              "type": "string",
+              "value": "=EST-{{ $now.toFormat('yyMMdd') }}-{{ $json.data.object.id.slice(-6).toUpperCase() }}"
+            },
+            {
+              "id": "f8800016-b25e-4bdd-a775-f09fe515a9b0",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.data.object.customer_details.email }}"
+            },
+            {
+              "id": "4d791f5b-48c3-4676-b393-29ca3eac4baf",
+              "name": "nom",
+              "type": "string",
+              "value": "={{ $json.data.object.customer_details.name }}"
+            },
+            {
+              "id": "8f0e315a-b0b8-4d5d-8431-076e280f1cc1",
+              "name": "pays",
+              "type": "string",
+              "value": "={{ $json.data.object.customer_details.address?.country || '' }}"
+            },
+            {
+              "id": "ec27b398-4a72-436f-8ec7-81dc1df07647",
+              "name": "offre",
+              "type": "string",
+              "value": "={{ $json.data.object.metadata?.offre || 'À préciser' }}"
+            },
+            {
+              "id": "e66e0896-93d5-4a3b-a588-64cbfd4b2fbf",
+              "name": "montant",
+              "type": "number",
+              "value": "={{ $json.data.object.amount_total / 100 }}"
+            },
+            {
+              "id": "cee5cf96-56e9-49af-a33e-5cff9c011f54",
+              "name": "devise",
+              "type": "string",
+              "value": "={{ $json.data.object.currency.toUpperCase() }}"
+            },
+            {
+              "id": "3dba536a-7ea8-454a-a217-57a489f28b32",
+              "name": "abonnement",
+              "type": "boolean",
+              "value": "={{ $json.data.object.mode === 'subscription' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "15fa6163-b797-4c3c-8683-61bfe3cea890",
+      "name": "Préparer la commande",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.ESTALIA_AIRTABLE_BASE_ID }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Commandes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "N° commande": "={{ $json.order_id }}",
+            "Email client": "={{ $json.email }}",
+            "Client": "={{ $json.nom }}",
+            "Pays": "={{ $json.pays }}",
+            "Offre": "={{ $json.offre }}",
+            "Montant TTC payé": "={{ $json.montant }}",
+            "Devise": "={{ $json.devise }}",
+            "Statut": "Payé - attente fichiers",
+            "Abonnement": "={{ $json.abonnement }}",
+            "Date paiement": "={{ $now.toISO() }}",
+            "Échéance client": "={{ $now.plus(3, 'days').toISODate() }}"
+          },
+          "schema": []
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "e309bf3a-8280-4d92-8d67-819f5eb7b913",
+      "name": "Airtable : créer la commande",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable ESTALIA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.ESTALIA_FROM_EMAIL }}",
+        "toEmail": "={{ $('Préparer la commande').item.json.email }}",
+        "subject": "=ESTALIA — Votre commande {{ $('Préparer la commande').item.json.order_id }} / Your order",
+        "emailFormat": "text",
+        "text": "=Bonjour {{ $('Préparer la commande').item.json.nom }},\n\nMerci pour votre commande ({{ $('Préparer la commande').item.json.offre }}).\n\nÉtape suivante (3 minutes) : remplissez le brief et déposez vos fichiers ici :\n{{ $env.ESTALIA_SITE_URL }}/#brief?order={{ $('Préparer la commande').item.json.order_id }}\n\nLe délai de livraison démarre à la réception des fichiers.\n\n—\n\nHello,\n\nThank you for your order. Next step (3 minutes): fill in the brief and upload your files here:\n{{ $env.ESTALIA_SITE_URL }}/#brief?order={{ $('Préparer la commande').item.json.order_id }}\n\nThe delivery clock starts when we receive your files.\n\nESTALIA — Your images. Our cinema.",
+        "options": {}
+      },
+      "id": "5a7b7238-540d-41ae-851a-212d33104a10",
+      "name": "E-mail d'intégration client",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        780,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP ESTALIA"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Stripe : paiement reçu": {
+      "main": [
+        [
+          {
+            "node": "Préparer la commande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la commande": {
+      "main": [
+        [
+          {
+            "node": "Airtable : créer la commande",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable : créer la commande": {
+      "main": [
+        [
+          {
+            "node": "E-mail d'intégration client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
