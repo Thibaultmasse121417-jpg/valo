@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ESTALIA — Espace commande</title>
+  <meta name="description" content="Brief, dépôt des fichiers et demandes de modification pour les clients ESTALIA.">
+  <meta name="theme-color" content="#0E0E0C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ESTALIA — Vos images. Notre cinéma.">
+  <meta property="og:description" content="Films et reels immobiliers haut de gamme à partir de vos photos et rushes. Sans tournage, livrés en 72 h.">
+  <meta property="og:image" content="assets/video/poster-16x9.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preload" as="image" href="assets/video/poster-16x9.jpg">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-page="order">
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav__in">
+      <a href="index.html" class="logo" aria-label="ESTALIA, accueil">ESTALIA</a>
+      <nav class="nav__links" aria-label="Navigation principale">
+        <a href="index.html#films" data-i18n="nav.films">Films</a>
+        <a href="index.html#services" data-i18n="nav.services">Prestations</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">Tarifs</a>
+        <a href="photographes.html" data-i18n="nav.wl">Photographes</a>
+        <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="lang" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+        <a href="index.html#demo" class="btn btn--small nav__cta" data-i18n="cta.demo">Démo gratuite</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" data-burger>
+          <span class="sr" data-i18n="nav.menu">Menu</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mmenu" id="mobileMenu" hidden>
+      <a href="index.html#films" data-i18n="nav.films">Films</a>
+      <a href="index.html#services" data-i18n="nav.services">Prestations</a>
+      <a href="index.html#pricing" data-i18n="nav.pricing">Tarifs</a>
+      <a href="photographes.html" data-i18n="nav.wl">Photographes</a>
+      <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="index.html#demo" class="btn" data-i18n="cta.demo">Démo gratuite</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section section--top" aria-labelledby="cmdTitle">
+      <div class="wrap split">
+        <div>
+          <p class="kicker" data-reveal data-i18n="b.kicker">Espace commande</p>
+          <h1 id="cmdTitle" class="h1" data-reveal data-i18n="b.title">Brief et dépôt des fichiers.</h1>
+          <p data-reveal data-i18n="b.lead">Après votre paiement, remplissez ce formulaire. Le délai de livraison démarre à réception des fichiers complets.</p>
+          <ol class="mini mini--num" data-stagger>
+            <li data-i18n="b.s1">Collez le lien de vos fichiers (Drive, Dropbox, WeTransfer).</li>
+            <li data-i18n="b.s2">Indiquez titres, points forts et carton de fin.</li>
+            <li data-i18n="b.s3">Recevez votre vidéo par e-mail, avec un lien de modification.</li>
+          </ol>
+          <p data-portal hidden><a data-portal-link class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="b.portal">Factures et abonnement</a></p>
+        </div>
+        <div>
+          <div class="tabs tabs--forms" role="tablist" aria-label="Formulaire">
+            <button role="tab" type="button" aria-selected="true" data-ftab="brief" data-i18n="b.tab1">Brief</button>
+            <button role="tab" type="button" aria-selected="false" data-ftab="revision" data-i18n="b.tab2">Demande de modification</button>
+          </div>
+          <form class="form" id="briefForm" novalidate data-form="brief">
+            <input type="hidden" name="lang" value="fr"><input type="hidden" name="form" value="brief">
+            <div class="row2">
+              <div class="field"><label for="bo" class="field__l" data-i18n="b.order">N° de commande</label><input id="bo" name="order_id" required data-order><p class="field__err" hidden data-i18n="err.req">Champ requis.</p></div>
+              <div class="field"><label for="bf" class="field__l" data-i18n="b.offer">Offre</label><input id="bf" name="offer" required><p class="field__err" hidden data-i18n="err.req">Champ requis.</p></div>
+            </div>
+            <div class="field"><label for="bl" class="field__l" data-i18n="f.listing">Lien d'une annonce</label><input id="bl" name="listing_url" type="url" placeholder="https://"></div>
+            <div class="field"><label for="bk" class="field__l" data-i18n="b.files">Lien vers vos fichiers</label><input id="bk" name="files_link" type="url" required placeholder="https://"><p class="field__h" data-i18n="b.filesH">Drive, Dropbox ou WeTransfer, accès en lecture.</p><p class="field__err" hidden data-i18n="err.url">Lien invalide.</p></div>
+            <div class="field"><label for="bt" class="field__l" data-i18n="b.titles">Titres et 3 points forts du bien</label><textarea id="bt" name="titles" rows="2"></textarea></div>
+            <div class="field"><label for="bc" class="field__l" data-i18n="b.card">Carton final : agent, téléphone, site</label><input id="bc" name="agent_card"></div>
+            <div class="row2">
+              <div class="field"><label for="bg" class="field__l" data-i18n="b.lang">Langue des titres / sous-titres</label><input id="bg" name="language" placeholder="FR / EN"></div>
+              <div class="field"><label for="bp" class="field__l" data-i18n="b.permit">N° de permis / QR (Dubaï)</label><input id="bp" name="permit_number"></div>
+            </div>
+            <div class="field"><label for="bn" class="field__l" data-i18n="b.notes">Ambiance, musique, références, à éviter</label><textarea id="bn" name="notes" rows="3"></textarea></div>
+            <label class="check"><input type="checkbox" name="rights" value="yes" required><span data-i18n="b.rights">Je confirme détenir les droits sur les fichiers transmis (photographe, vendeur, personnes visibles).</span></label>
+            <p class="field__err" hidden data-err="rights" data-i18n="err.rights">Cette confirmation est nécessaire.</p>
+            <label class="check"><input type="checkbox" name="ai_allowed" value="yes"><span data-i18n="b.ai">J'autorise l'animation des photos par IA (une mention discrète est ajoutée).</span></label>
+            <label class="check"><input type="checkbox" name="portfolio" value="yes"><span data-i18n="b.portfolio">ESTALIA peut montrer la vidéo dans son portfolio après publication.</span></label>
+            <button class="btn btn--block" type="submit" data-i18n="b.submit">Envoyer le brief</button>
+            <div class="form__done" hidden tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><h3 data-i18n="done.bt">Brief reçu.</h3><p data-i18n="done.bp">Votre vidéo est en production. Vous la recevrez par e-mail avant l'échéance indiquée.</p></div>
+            <p class="status" role="status" aria-live="polite"></p>
+          </form>
+          <form class="form" id="revForm" novalidate data-form="simple" hidden>
+            <input type="hidden" name="lang" value="fr"><input type="hidden" name="form" value="revision">
+            <div class="field"><label for="ro" class="field__l" data-i18n="b.order">N° de commande</label><input id="ro" name="order_id" required data-order><p class="field__err" hidden data-i18n="err.req">Champ requis.</p></div>
+            <div class="field"><label for="re" class="field__l" data-i18n="f.email">E-mail professionnel</label><input id="re" name="email" type="email" required><p class="field__err" hidden data-i18n="err.email">Adresse e-mail invalide.</p></div>
+            <div class="field"><label for="rc" class="field__l" data-i18n="r.changes">Vos corrections, avec minutages</label><textarea id="rc" name="message" rows="6" required placeholder="00:12 — …"></textarea><p class="field__h" data-i18n="r.h">Une seule liste regroupant toutes les corrections. Demande sous 7 jours après livraison.</p><p class="field__err" hidden data-i18n="err.req">Champ requis.</p></div>
+            <button class="btn btn--block" type="submit" data-i18n="r.submit">Envoyer la demande de modification</button>
+            <div class="form__done" hidden tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><h3 data-i18n="done.t">Merci, c'est reçu.</h3><p data-i18n="done.rp">Votre version modifiée vous sera livrée sous 24 à 48 h.</p></div>
+            <p class="status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div>
+        <div class="logo">ESTALIA</div>
+        <p data-i18n="foot.tag">Films et reels immobiliers haut de gamme, sans tournage.</p>
+      </div>
+      <nav class="foot__links" aria-label="Pied de page">
+        <a href="photographes.html" data-i18n="nav.wl">Photographes</a>
+        <a href="commande.html" data-i18n="foot.client">Espace commande</a>
+        <a href="legal.html" data-i18n="foot.legal">Mentions légales & CGV</a>
+        <a href="legal.html#privacy" data-i18n="foot.privacy">Confidentialité</a>
+        <a data-mail href="#"></a>
+      </nav>
+      <p class="small" data-i18n="foot.ai">Certaines séquences peuvent être animées par IA ; elles sont alors signalées. Nous ne modifions jamais les caractéristiques d'un bien.</p>
+    </div>
+  </footer>
+
+  <div class="mbar" data-mbar><a href="index.html#demo" class="btn btn--block" data-i18n="cta.demo">Démo gratuite</a></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

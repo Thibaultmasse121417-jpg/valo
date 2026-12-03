@@ -58,7 +58,7 @@
         "toEmail": "={{ $json.fields['Email client'] }}",
         "subject": "=ESTALIA — Votre vidéo est prête / Your video is ready ({{ $json.fields['N° commande'] }})",
         "emailFormat": "text",
-        "text": "=Bonjour,\n\nVotre vidéo est prête : {{ $json.fields['Lien livraison'] }}\n\nUne modification est incluse : demandez-la ici sous 7 jours, avec les minutages : {{ $env.ESTALIA_SITE_URL }}/#revision?order={{ $json.fields['N° commande'] }}\n\nComment la trouvez-vous ? Notez-la de 1 à 5 en répondant simplement à cet e-mail.\n\n—\n\nHello,\n\nYour video is ready: {{ $json.fields['Lien livraison'] }}\n\nOne revision is included — request it within 7 days with timestamps: {{ $env.ESTALIA_SITE_URL }}/#revision?order={{ $json.fields['N° commande'] }}\n\nHow do you like it? Reply with a rating from 1 to 5.\n\nESTALIA",
+        "text": "=Bonjour,\n\nVotre vidéo est prête : {{ $json.fields['Lien livraison'] }}\n\nUne modification est incluse : demandez-la ici sous 7 jours, avec les minutages : {{ $env.ESTALIA_SITE_URL }}/commande.html?order={{ $json.fields['N° commande'] }}#revision\n\nComment la trouvez-vous ? Notez-la de 1 à 5 en répondant simplement à cet e-mail.\n\n—\n\nHello,\n\nYour video is ready: {{ $json.fields['Lien livraison'] }}\n\nOne revision is included — request it within 7 days with timestamps: {{ $env.ESTALIA_SITE_URL }}/commande.html?order={{ $json.fields['N° commande'] }}#revision\n\nHow do you like it? Reply with a rating from 1 to 5.\n\nESTALIA",
         "options": {}
       },
       "id": "00fd1ab9-17e9-44d7-bf8c-0b5fa5b9616a",

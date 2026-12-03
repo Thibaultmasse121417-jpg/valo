@@ -142,7 +142,7 @@
         "toEmail": "={{ $('Préparer la commande').item.json.email }}",
         "subject": "=ESTALIA — Votre commande {{ $('Préparer la commande').item.json.order_id }} / Your order",
         "emailFormat": "text",
-        "text": "=Bonjour {{ $('Préparer la commande').item.json.nom }},\n\nMerci pour votre commande ({{ $('Préparer la commande').item.json.offre }}).\n\nÉtape suivante (3 minutes) : remplissez le brief et déposez vos fichiers ici :\n{{ $env.ESTALIA_SITE_URL }}/#brief?order={{ $('Préparer la commande').item.json.order_id }}\n\nLe délai de livraison démarre à la réception des fichiers.\n\n—\n\nHello,\n\nThank you for your order. Next step (3 minutes): fill in the brief and upload your files here:\n{{ $env.ESTALIA_SITE_URL }}/#brief?order={{ $('Préparer la commande').item.json.order_id }}\n\nThe delivery clock starts when we receive your files.\n\nESTALIA — Your images. Our cinema.",
+        "text": "=Bonjour {{ $('Préparer la commande').item.json.nom }},\n\nMerci pour votre commande ({{ $('Préparer la commande').item.json.offre }}).\n\nÉtape suivante (3 minutes) : remplissez le brief et déposez vos fichiers ici :\n{{ $env.ESTALIA_SITE_URL }}/commande.html?order={{ $('Préparer la commande').item.json.order_id }}\n\nLe délai de livraison démarre à la réception des fichiers.\n\n—\n\nHello,\n\nThank you for your order. Next step (3 minutes): fill in the brief and upload your files here:\n{{ $env.ESTALIA_SITE_URL }}/commande.html?order={{ $('Préparer la commande').item.json.order_id }}\n\nThe delivery clock starts when we receive your files.\n\nESTALIA — Your images. Our cinema.",
         "options": {}
       },
       "id": "5a7b7238-540d-41ae-851a-212d33104a10",
