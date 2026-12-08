@@ -1,0 +1,40 @@
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="curtain" aria-hidden="true"><i></i><i></i></div>
+
+<header class="hd" data-hd>
+  <a class="hd__brand" href="./index.html" aria-label="{{ brand.name }}, accueil">
+    <span class="hd__mark">{{ brand.wordmark }}</span>
+    <span class="hd__base mono">{{ brand.baseline }}</span>
+  </a>
+  <nav class="hd__nav" aria-label="Navigation principale">
+    <a href="./realisations.html" data-nav="realisations">Réalisations</a>
+    <a href="./offres.html" data-nav="offres">Offres</a>
+    <a href="./methode.html" data-nav="methode">Méthode</a>
+    <a href="./contact.html" data-nav="contact">Contact</a>
+  </nav>
+  <div class="hd__right">
+    <span class="hd__tc mono" aria-hidden="true"><span class="rec"></span><span data-tc>00:00:00:00</span></span>
+    <a class="btn hd__cta" href="./demo.html"><span>{{ discovery.short }}</span><span class="arr">→</span></a>
+    <button class="hd__burger cred" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
+  <div class="menu__top">
+    <span class="hd__mark">{{ brand.wordmark }}</span>
+    <button class="cred" type="button" data-menu-close>Fermer</button>
+  </div>
+  <nav class="menu__nav" aria-label="Menu mobile">
+    <a href="./index.html"><span class="mono">01</span><span class="it">Accueil</span></a>
+    <a href="./realisations.html"><span class="mono">02</span><span class="it">Réalisations</span></a>
+    <a href="./offres.html"><span class="mono">03</span><span class="it">Offres &amp; tarifs</span></a>
+    <a href="./methode.html"><span class="mono">04</span><span class="it">Méthode</span></a>
+    <a href="./demo.html"><span class="mono">05</span><span class="it">Démo offerte</span></a>
+    <a href="./contact.html"><span class="mono">06</span><span class="it">Contact &amp; devis</span></a>
+  </nav>
+  <div class="menu__foot mono dim">
+    <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+    <span>{{ contact.city }}</span>
+  </div>
+</div>

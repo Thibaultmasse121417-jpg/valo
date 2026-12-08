@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>{{ discovery.title }} — {{ brand.name }}</title>
+  <meta name="description" content="{{ discovery.lead }}" />
+</head>
+<body data-page="demo">
+  <!-- @include header -->
+  <main id="contenu">
+    <section class="demo wrap">
+      <div class="demo__intro">
+        <div class="seq"><span class="mono">OFFRE DÉCOUVERTE</span><span class="cred dim">Démonstration personnalisée</span></div>
+        <h1 class="d-1 demo__t" data-split>{{ discovery.title }}.</h1>
+        <p class="lead">{{ discovery.lead }}</p>
+
+        <ol class="demo__steps">
+          <li><span class="mono tally">01</span><div><h2 class="d-3">Vous envoyez un bien</h2><p class="body">Le lien vers vos rushs et trois lignes sur le bien. Aucun moyen de paiement demandé.</p></div></li>
+          <li><span class="mono tally">02</span><div><h2 class="d-3">Nous montons votre Reel</h2><p class="body">Monté, étalonné et titré à vos couleurs, comme une commande ordinaire.</p></div></li>
+          <li><span class="mono tally">03</span><div><h2 class="d-3">Vous décidez</h2><p class="body">S'il vous plaît, nous parlons de la suite. Sinon, nous nous quittons là.</p></div></li>
+        </ol>
+
+        <div class="disco__print">
+          <p class="cred dim">Les conditions, noir sur blanc</p>
+          <ul class="mono">
+            <!-- @list discovery.conditions <li>$</li> -->
+          </ul>
+        </div>
+
+        <div class="demo__film">
+          <button class="demo__thumb" type="button" data-play="reel-lumiere" data-play-title="Lumière traversante" data-play-kind="Exemple de Reel" data-play-ratio="9:16" data-play-note="Démonstration montée par {{ brand.name }} · Rushs Kindel Media (Pexels)" data-cursor-play>
+            <video autoplay muted loop playsinline preload="none" poster="./media/reel-lumiere.jpg" data-lazy-video><source data-src="./media/reel-lumiere-sm.mp4" type="video/mp4" /></video>
+          </button>
+          <p class="mono dim">Exemple du rendu attendu&nbsp;: Reel vertical de 17 secondes.</p>
+        </div>
+      </div>
+
+      <div class="demo__form">
+        <form class="form" data-form="Demande de démo offerte" novalidate>
+          <ol class="form__prog mono" data-form-prog aria-label="Étapes">
+            <li>01 Vous</li><li>02 Le bien</li><li>03 Le film</li>
+          </ol>
+
+          <fieldset data-step>
+            <legend class="d-2">Qui êtes-vous&nbsp;?</legend>
+            <div class="fields">
+              <label class="field"><span class="cred">Prénom et nom</span><input name="nom" required autocomplete="name" /></label>
+              <label class="field"><span class="cred">Agence</span><input name="agence" required autocomplete="organization" /></label>
+              <label class="field"><span class="cred">E-mail professionnel</span><input type="email" name="email" required autocomplete="email" /></label>
+              <label class="field"><span class="cred">Téléphone <i>(facultatif)</i></span><input type="tel" name="telephone" autocomplete="tel" /></label>
+              <label class="field field--full"><span class="cred">Vous êtes</span>
+                <select name="profil" required>
+                  <option value="">Choisir…</option>
+                  <option>Agence indépendante</option>
+                  <option>Agence en réseau ou franchise</option>
+                  <option>Mandataire / conseiller indépendant</option>
+                  <option>Promoteur immobilier</option>
+                  <option>Vidéaste ou photographe immobilier</option>
+                </select>
+              </label>
+              <label class="field field--full"><span class="cred">Site ou Instagram de l'agence</span><input name="site" placeholder="agence.fr ou @agence" /></label>
+            </div>
+            <div class="form__nav"><span></span><button class="btn btn--solid" type="button" data-next><span>Continuer</span><span class="arr">→</span></button></div>
+          </fieldset>
+
+          <fieldset data-step hidden>
+            <legend class="d-2">Le bien et ses rushs</legend>
+            <div class="fields">
+              <label class="field field--full"><span class="cred">Lien vers les rushs</span><input type="url" name="rushs" required placeholder="https://wetransfer.com/… ou Drive, Dropbox" /></label>
+              <label class="field"><span class="cred">Type de bien</span>
+                <select name="bien" required>
+                  <option value="">Choisir…</option>
+                  <option>Appartement</option><option>Maison</option><option>Bien de prestige</option><option>Programme neuf</option><option>Local commercial</option><option>Autre</option>
+                </select>
+              </label>
+              <label class="field"><span class="cred">Ville</span><input name="ville" /></label>
+              <label class="field field--full"><span class="cred">Lien de l'annonce <i>(facultatif)</i></span><input type="url" name="annonce" placeholder="https://" /></label>
+              <label class="field field--full"><span class="cred">Ses trois points forts</span><textarea name="points_forts" rows="3" placeholder="Vue dégagée, cuisine refaite, jardin plein sud…"></textarea></label>
+            </div>
+            <div class="form__nav"><button class="link cred" type="button" data-prev>← Retour</button><button class="btn btn--solid" type="button" data-next><span>Continuer</span><span class="arr">→</span></button></div>
+          </fieldset>
+
+          <fieldset data-step hidden>
+            <legend class="d-2">Le film que vous imaginez</legend>
+            <div class="fields">
+              <div class="field field--full"><span class="cred">Ambiance</span>
+                <div class="chips">
+                  <label><input type="radio" name="style" value="Cinématographique" checked /><span>Cinématographique</span></label>
+                  <label><input type="radio" name="style" value="Rythmé, tendance" /><span>Rythmé, tendance</span></label>
+                  <label><input type="radio" name="style" value="Sobre, élégant" /><span>Sobre, élégant</span></label>
+                  <label><input type="radio" name="style" value="Je vous laisse choisir" /><span>Je vous laisse choisir</span></label>
+                </div>
+              </div>
+              <label class="field field--full"><span class="cred">Combien de biens filmez-vous par mois&nbsp;?</span>
+                <select name="volume">
+                  <option>Moins de 2</option><option>2 à 5</option><option>6 à 10</option><option>Plus de 10</option>
+                </select>
+              </label>
+              <label class="field field--full"><span class="cred">Remarques <i>(facultatif)</i></span><textarea name="notes" rows="3" placeholder="Couleurs de l'agence, musique, mentions obligatoires…"></textarea></label>
+              <label class="check field--full"><input type="checkbox" name="conditions" value="acceptées" required /> <span>J'ai lu les conditions de l'offre découverte.</span></label>
+              <label class="check field--full"><input type="checkbox" name="rgpd" value="accepté" required /> <span>J'accepte que mes informations servent uniquement à traiter cette demande (<a class="link" href="./mentions-legales.html#donnees">confidentialité</a>).</span></label>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            </div>
+            <div class="form__nav"><button class="link cred" type="button" data-prev>← Retour</button><button class="btn btn--solid" type="submit"><span>Envoyer ma demande</span><span class="arr">→</span></button></div>
+          </fieldset>
+          <p class="form__status mono" data-form-status role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="form-ok" data-form-success hidden>
+          <p class="mono tally">DEMANDE REÇUE</p>
+          <h2 class="d-1" tabindex="-1">Merci. <em>Le montage peut commencer.</em></h2>
+          <p class="lead">Nous vérifions vos rushs et nous vous écrivons pour confirmer le délai de livraison de votre Reel.</p>
+          <a class="btn" href="./realisations.html"><span>Voir les réalisations en attendant</span><span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>Offres &amp; tarifs — {{ brand.name }}, vidéo immobilière pour agences</title>
+  <meta name="description" content="Prestations à l'unité, packs et accompagnement mensuel : films, Reels, visites, présentations d'agents et publicités pour agences immobilières." />
+</head>
+<body data-page="offres">
+  <!-- @include header -->
+  <main id="contenu">
+    <header class="phead wrap">
+      <div class="seq"><span class="mono">BOBINE 03</span><span class="cred dim">Offres &amp; tarifs</span></div>
+      <h1 class="d-hero phead__t" data-split>Votre production, <em>à la mesure</em> de votre agence.</h1>
+      <div class="phead__row grid">
+        <p class="lead">Une vidéo pour un mandat d'exception, un pack pour un lancement, un volume mensuel pour publier chaque semaine. Tous les prix sont hors taxes et comprennent montage, étalonnage, musique sous licence, titrage et exports.</p>
+        <nav class="phead__jump mono" aria-label="Sur cette page">
+          <a class="link" href="#prestations">01 Prestations</a>
+          <a class="link" href="#formules">02 Formules</a>
+          <a class="link" href="#calcul">03 Estimer mon budget</a>
+          <a class="link" href="#comparer">04 Comparer</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================================== prestations détaillées -->
+    <section class="sec wrap" id="prestations" aria-labelledby="pd">
+      <div class="seq"><span class="mono">01</span><span class="cred dim">Prestations</span></div>
+      <h2 id="pd" class="d-1 sec-title" data-split>Six formats, <em>une même exigence.</em></h2>
+      <div class="sds">
+        <!-- @services detail -->
+      </div>
+    </section>
+
+    <!-- ===================================== formules -->
+    <section class="sec paper" id="formules" aria-labelledby="fm">
+      <div class="wrap">
+        <div class="seq"><span class="mono">02</span><span class="cred dim">Formules</span></div>
+        <div class="grid formulas__head">
+          <h2 id="fm" class="d-1" data-split>Trois façons <em>de commander.</em></h2>
+          <p class="body">Les tarifs ci-dessous sont des prix de départ. Un devis précis vous est envoyé pour chaque demande, avec le délai de livraison.</p>
+        </div>
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Formules">
+            <button role="tab" id="t-unite" aria-controls="p-unite" type="button"><span class="mono">A</span> À l'unité</button>
+            <button role="tab" id="t-packs" aria-controls="p-packs" type="button"><span class="mono">B</span> Packs</button>
+            <button role="tab" id="t-mensuel" aria-controls="p-mensuel" type="button"><span class="mono">C</span> Mensuel</button>
+          </div>
+          <div role="tabpanel" id="p-unite" aria-labelledby="t-unite" data-anchor="unite">
+            <!-- @pricing unit -->
+            <p class="tabs__foot body">{{ revisions.unit }} séries de retouches incluses par vidéo. Paiement à la commande, après validation du devis. <a class="link" href="./contact.html?offre=Vid%C3%A9o%20%C3%A0%20l%E2%80%99unit%C3%A9">Commander une vidéo →</a></p>
+          </div>
+          <div role="tabpanel" id="p-packs" aria-labelledby="t-packs" data-anchor="packs" hidden>
+            <!-- @pricing packs -->
+          </div>
+          <div role="tabpanel" id="p-mensuel" aria-labelledby="t-mensuel" data-anchor="mensuel" hidden>
+            <!-- @pricing monthly -->
+            <p class="tabs__foot body">{{ monthlyTerms }} Un Reel ou un contenu court = 1 unité&nbsp;; un film, une visite, une présentation d'agent ou une publicité = 2 unités.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== calculateur -->
+    <section class="sec wrap" id="calcul" aria-labelledby="cc">
+      <div class="seq"><span class="mono">03</span><span class="cred dim">Estimer mon budget</span></div>
+      <div class="calc grid" data-calc>
+        <div class="calc__in">
+          <h2 id="cc" class="d-1" data-split>Combien de biens <em>par mois&nbsp;?</em></h2>
+          <label class="calc__range">
+            <span class="cred dim">Nouveaux mandats filmés par mois</span>
+            <span class="calc__val serif" data-calc-biens-v>3</span>
+            <input type="range" min="1" max="12" value="3" data-calc-biens aria-label="Nombre de biens par mois" />
+          </label>
+          <fieldset class="calc__fmts">
+            <legend class="cred dim">Pour chaque bien, je veux</legend>
+            <label class="check"><input type="checkbox" value="film" data-calc-fmt /> <span>Un film cinématographique</span></label>
+            <label class="check"><input type="checkbox" value="reel" data-calc-fmt checked /> <span>Un Reel</span></label>
+            <label class="check"><input type="checkbox" value="visite" data-calc-fmt /> <span>Une visite immobilière</span></label>
+            <label class="check"><input type="checkbox" value="social" data-calc-fmt /> <span>Un format réseaux</span></label>
+          </fieldset>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <div class="calc__line"><span class="cred dim">Unités nécessaires</span><span class="serif" data-calc-units>3</span></div>
+          <div class="calc__line"><span class="cred dim">En commandant à l'unité</span><span class="serif" data-calc-unit>—</span></div>
+          <div class="calc__line calc__line--hl"><span><span class="cred dim">Formule recommandée</span><br /><span class="mono" data-calc-plan-name></span></span><span class="serif" data-calc-plan>—</span></div>
+          <div class="calc__line"><span class="cred dim">Différence sur un an</span><span class="serif tally" data-calc-save>—</span></div>
+          <a class="btn" href="./contact.html" data-calc-cta><span>Demander cette formule</span><span class="arr">→</span></a>
+          <p class="mono dim calc__note">Estimation indicative calculée à partir des tarifs de cette page. Le devis fait foi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== comparatif -->
+    <section class="sec--tight wrap" id="comparer" aria-labelledby="cp">
+      <div class="seq"><span class="mono">04</span><span class="cred dim">Comparer</span></div>
+      <h2 id="cp" class="d-2 sec-title">Ce qui change d'une formule à l'autre</h2>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th class="cred">À l'unité</th><th class="cred">Packs</th><th class="cred">Mensuel</th></tr></thead>
+          <tbody>
+            <tr><th>Rushs</th><td>Fournis par vous ou votre vidéaste</td><td>Fournis par vous ou votre vidéaste</td><td>Dossier partagé dédié à l'agence</td></tr>
+            <tr><th>Paiement</th><td>À la commande</td><td>À la commande du pack</td><td>En début de mois</td></tr>
+            <tr><th>Retouches</th><td>{{ revisions.unit }} séries par vidéo</td><td>{{ revisions.unit }} séries par vidéo</td><td>{{ revisions.monthly }} séries par vidéo</td></tr>
+            <tr><th>Charte enregistrée</th><td>Sur demande</td><td>Oui</td><td>Oui</td></tr>
+            <tr><th>Validité</th><td>—</td><td>6 à 12 mois selon le pack</td><td>Report d'un mois des unités</td></tr>
+            <tr><th>Interlocuteur</th><td>Studio</td><td>Studio</td><td>Interlocuteur dédié</td></tr>
+            <tr><th>Délai</th><td colspan="3">{{ delivery.note }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- @include discovery -->
+    <!-- @include promises -->
+  </main>
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

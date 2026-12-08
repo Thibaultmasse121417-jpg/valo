@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>{{ brand.name }} — Studio de post-production vidéo pour agences immobilières</title>
+  <meta name="description" content="Vous filmez le bien, nous en faisons un film. Montage, étalonnage, son et déclinaisons réseaux pour les agences immobilières, à distance. Premier Reel offert." />
+  <meta property="og:title" content="{{ brand.name }} — Vous filmez le bien. Nous en faisons un film." />
+  <meta property="og:description" content="Le studio de post-production externalisé des agences immobilières." />
+</head>
+<body data-page="index">
+  <!-- @include header -->
+
+  <main id="contenu">
+    <!-- ======================================================= SÉQ. 01 — HERO -->
+    <section class="hero" data-hero>
+      <div class="hero__media">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="./media/hero.jpg" data-hero-video>
+          <source src="./media/hero-sm.mp4" type="video/mp4" media="(max-width: 760px)" />
+          <source src="./media/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__bar hero__bar--t" data-bar-t>
+        <span class="mono dim hero__lab">SÉQ. 01 — Bobine de démonstration</span>
+        <span class="mono dim hero__spec">2,39:1 · 25 IPS · Étalonnage {{ brand.name }}</span>
+      </div>
+      <div class="hero__bar hero__bar--b" data-bar-b></div>
+
+      <div class="hero__copy wrap">
+        <h1 class="d-hero hero__title">
+          <span class="line-mask"><span>Vous filmez <span class="nb">le bien.</span></span></span>
+          <span class="line-mask"><span><em>Nous en faisons</em></span></span>
+          <span class="line-mask"><span><em>un film.</em></span></span>
+        </h1>
+        <div class="hero__side" data-hero-side>
+          <p class="lead">{{ brand.name }} est le studio de post-production des agences immobilières. Vous nous confiez vos rushs ; nous livrons des films, des Reels et des publicités qui portent votre image.</p>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="./demo.html"><span>{{ discovery.short }}</span><span class="arr">→</span></a>
+            <a class="btn" href="#bobines"><span>Voir les films</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="hero__credit mono dim wrap">Démonstration montée à partir de rushs libres de droits · Pexels</p>
+    </section>
+
+    <!-- ======================================================= SÉQ. 02 — MANIFESTE -->
+    <section class="sec manifesto wrap" aria-labelledby="m-title">
+      <div class="seq"><span class="mono">SÉQ. 02</span><span class="cred dim">Le studio</span></div>
+      <div class="grid">
+        <h2 id="m-title" class="manifesto__text d-2" data-words>
+          Une annonce se joue en quelques secondes, sur l'écran d'un téléphone. Ce que l'acquéreur voit en premier, c'est votre image. Nous travaillons dans l'ombre de votre agence&nbsp;: vos rushs entrent en salle de montage, ils en ressortent sous forme de <em>films qui portent votre nom.</em>
+        </h2>
+        <aside class="manifesto__aside">
+          <dl class="specs">
+            <div><dt class="cred dim">Ce que nous sommes</dt><dd>Votre département de post-production, externalisé</dd></div>
+            <div><dt class="cred dim">Ce que vous envoyez</dt><dd>Les rushs du bien, filmés par vous ou par votre vidéaste</dd></div>
+            <div><dt class="cred dim">Ce que vous recevez</dt><dd>Des films prêts à publier, dans chaque format utile</dd></div>
+            <div><dt class="cred dim">Où</dt><dd>Partout en France, entièrement à distance</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 03 — BOBINES -->
+    <section class="reels" id="bobines" data-reels aria-labelledby="r-title">
+      <div class="reels__head wrap">
+        <div class="seq"><span class="mono">SÉQ. 03</span><span class="cred dim">Bobines</span></div>
+        <div class="reels__intro">
+          <h2 id="r-title" class="d-1" data-split>Sept films. <em>Sept usages.</em></h2>
+          <p class="body">Du film de prestige au format carré du vendredi, chaque vidéo répond à un endroit précis où vos acquéreurs vous regardent. Cliquez pour lire.</p>
+        </div>
+      </div>
+      <div class="reels__viewport" data-reels-viewport>
+        <div class="reels__track" data-reels-track>
+          <!-- @films strip -->
+          <a class="reels__end" href="./realisations.html">
+            <span class="cred dim">Fin de bobine</span>
+            <span class="d-3">Toutes les <em>réalisations</em></span>
+            <span class="arr">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="reels__progress wrap" aria-hidden="true"><span class="mono dim" data-reels-count>01 / 07</span><i><b data-reels-bar></b></i></div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 04 — POUR VOTRE AGENCE -->
+    <section class="sec paper benefits" aria-labelledby="b-title">
+      <div class="wrap grid">
+        <div class="benefits__head">
+          <div class="seq"><span class="mono">SÉQ. 04</span><span class="cred dim">Pour votre agence</span></div>
+          <h2 id="b-title" class="d-1" data-split>Ce qu'un film <em>change</em> pour une agence.</h2>
+          <p class="body benefits__k">Une vidéo réussie ne sert pas qu'à montrer un bien. Elle travaille pour toute l'agence, à chaque étape où elle est vue.</p>
+        </div>
+        <ol class="benefits__list">
+          <li data-reveal="up">
+            <span class="mono">01</span>
+            <h3 class="d-3">Des mandats qui se remarquent</h3>
+            <p class="body">Sur les portails comme sur Instagram, l'acquéreur fait défiler des dizaines de biens. Un film soigné donne au vôtre le temps d'être regardé.</p>
+          </li>
+          <li data-reveal="up">
+            <span class="mono">02</span>
+            <h3 class="d-3">Un argument en rendez-vous d'estimation</h3>
+            <p class="body">Montrer au vendeur le film que vous réaliserez pour sa maison, c'est lui montrer comment vous la présenterez. Peu d'agences peuvent le faire.</p>
+          </li>
+          <li data-reveal="up">
+            <span class="mono">03</span>
+            <h3 class="d-3">Une image d'agence reconnaissable</h3>
+            <p class="body">Mêmes typographies, mêmes cartons, même étalonnage, film après film. Votre identité s'installe, quel que soit le conseiller qui a tourné.</p>
+          </li>
+          <li data-reveal="up">
+            <span class="mono">04</span>
+            <h3 class="d-3">Du temps rendu à vos équipes</h3>
+            <p class="body">Vos conseillers tournent quinze minutes pendant la visite. Le dérushage, le montage et les exports ne sont plus leur affaire.</p>
+          </li>
+          <li data-reveal="up">
+            <span class="mono">05</span>
+            <h3 class="d-3">Une production à votre rythme</h3>
+            <p class="body">Une vidéo pour un mandat d'exception, un pack pour un lancement, un accompagnement mensuel pour publier chaque semaine.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 05 — AVANT / APRÈS -->
+    <section class="sec compare-sec wrap" aria-labelledby="c-title">
+      <div class="seq"><span class="mono">SÉQ. 05</span><span class="cred dim">Avant / après</span></div>
+      <div class="compare-sec__head">
+        <h2 id="c-title" class="d-1" data-split>Même rush. <em>Autre film.</em></h2>
+        <p class="body">Faites glisser le curseur. À gauche, le plan tel qu'il sort de la caméra, en profil plat. À droite, le même plan après notre passage&nbsp;: étalonné, recadré en cinémascope, prêt à monter.</p>
+      </div>
+
+      <div class="compare" data-compare>
+        <video class="compare__v compare__v--a" muted loop playsinline preload="metadata" poster="./media/ba-avant.jpg" data-compare-a>
+          <source src="./media/ba-avant.mp4" type="video/mp4" />
+        </video>
+        <div class="compare__clip" data-compare-clip>
+          <video class="compare__v compare__v--b" muted loop playsinline preload="metadata" poster="./media/ba-apres.jpg" data-compare-b>
+            <source src="./media/ba-apres.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <span class="compare__lab compare__lab--a mono">Rush reçu · profil LOG</span>
+        <span class="compare__lab compare__lab--b mono">Film livré · étalonné 2,39:1</span>
+        <div class="compare__handle" data-compare-handle role="slider" tabindex="0" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <i></i><span class="cred">Glisser</span>
+        </div>
+      </div>
+
+      <div class="compare-sec__foot grid">
+        <ul class="steps-inline">
+          <li><span class="mono tally">01</span> Sélection des meilleures prises</li>
+          <li><span class="mono tally">02</span> Rythme calé sur la musique</li>
+          <li><span class="mono tally">03</span> Étalonnage et raccords lumière</li>
+          <li><span class="mono tally">04</span> Cadre et stabilisation</li>
+          <li><span class="mono tally">05</span> Titres à votre charte</li>
+          <li><span class="mono tally">06</span> Son, musique, mixage</li>
+        </ul>
+        <div class="dual">
+          <button class="dual__item" type="button" data-play="rushs-recus" data-play-title="Rushs reçus, tels quels" data-play-kind="Avant · 20 secondes de rushs" data-play-ratio="16:9" data-play-note="Démonstration : rushs Pexels convertis en profil plat pour illustrer l'étape de réception.">
+            <span class="dual__thumb"><img src="./media/rushs-recus.jpg" alt="" loading="lazy" /></span>
+            <span class="cred dim">Avant</span>
+            <span class="it">Les rushs reçus</span>
+          </button>
+          <span class="dual__arrow mono dim">→</span>
+          <button class="dual__item" type="button" data-play="film-maison-de-verre" data-play-title="La Maison de verre" data-play-kind="Après · Film cinématographique" data-play-ratio="2,39:1" data-play-note="Démonstration montée par Estalia · Rushs Kindel Media (Pexels).">
+            <span class="dual__thumb"><img src="./media/film-maison-de-verre.jpg" alt="" loading="lazy" /></span>
+            <span class="cred dim">Après</span>
+            <span class="it">Le film livré</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 06 — MÉTHODE -->
+    <section class="method" data-method aria-labelledby="t-title">
+      <div class="method__pin" data-method-pin>
+        <div class="wrap method__head">
+          <div class="seq"><span class="mono">SÉQ. 06</span><span class="cred dim">Méthode</span></div>
+          <h2 id="t-title" class="d-1" data-split>Quatre pistes, <em>une seule timeline.</em></h2>
+        </div>
+        <!-- @include timeline -->
+      </div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 07 — PRESTATIONS -->
+    <section class="sec services wrap" aria-labelledby="s-title">
+      <div class="seq"><span class="mono">SÉQ. 07</span><span class="cred dim">Prestations</span></div>
+      <div class="services__head">
+        <h2 id="s-title" class="d-1" data-split>Un studio, <em>six formats.</em></h2>
+        <p class="body">Chaque prestation comprend le montage, l'étalonnage, la musique sous licence, le titrage à votre charte et les exports pour chaque canal.</p>
+      </div>
+      <!-- @services list -->
+      <p class="services__more"><a class="link cred" href="./offres.html">Détail des prestations et tarifs →</a></p>
+    </section>
+
+    <!-- ======================================================= SÉQ. 08 — OFFRE DÉCOUVERTE -->
+    <!-- @include discovery -->
+
+    <!-- ======================================================= SÉQ. 09 — FORMULES -->
+    <section class="sec paper formulas" aria-labelledby="f-title">
+      <div class="wrap">
+        <div class="seq"><span class="mono">SÉQ. 09</span><span class="cred dim">Formules</span></div>
+        <div class="formulas__head grid">
+          <h2 id="f-title" class="d-1" data-split>Trois façons <em>de travailler ensemble.</em></h2>
+          <p class="body">Commencez par une vidéo. Passez au pack quand un lancement l'exige, ou confiez-nous votre production chaque mois. Tarifs indiqués hors taxes.</p>
+        </div>
+        <div class="ledger">
+          <a class="ledger__row" href="./offres.html#unite">
+            <span class="mono">A</span>
+            <span class="ledger__name d-2">À l'unité</span>
+            <span class="ledger__txt body">Une vidéo, un bien. Idéal pour un mandat d'exception ou pour nous découvrir après la démo.</span>
+            <span class="ledger__price"><span class="cred dim">dès</span> <span class="serif">{{ price:services.5.price }}</span></span>
+            <span class="arr">→</span>
+          </a>
+          <a class="ledger__row" href="./offres.html#packs">
+            <span class="mono">B</span>
+            <span class="ledger__name d-2">Packs</span>
+            <span class="ledger__txt body">Un lancement de mandat complet ou un stock de vidéos à utiliser sur plusieurs mois.</span>
+            <span class="ledger__price"><span class="cred dim">dès</span> <span class="serif">{{ price:packs.0.price }}</span></span>
+            <span class="arr">→</span>
+          </a>
+          <a class="ledger__row" href="./offres.html#mensuel">
+            <span class="mono">C</span>
+            <span class="ledger__name d-2">Accompagnement mensuel</span>
+            <span class="ledger__txt body">Un volume de production chaque mois, une identité enregistrée, un interlocuteur dédié.</span>
+            <span class="ledger__price"><span class="cred dim">dès</span> <span class="serif">{{ price:monthly.0.price }}</span><span class="cred dim">/mois</span></span>
+            <span class="arr">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= SÉQ. 10 — ENGAGEMENTS + FAQ -->
+    <!-- @include promises -->
+    <!-- @include faq -->
+  </main>
+
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

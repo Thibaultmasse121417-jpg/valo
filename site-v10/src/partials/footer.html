@@ -1,0 +1,77 @@
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__cta grid">
+      <p class="cred dim ft__cta-k">Fin de bobine</p>
+      <h2 class="d-1 ft__cta-t" data-split>Envoyez-nous <em>un bien.</em></h2>
+      <div class="ft__cta-a">
+        <p class="body">Les rushs d'un mandat suffisent. Nous vous montrons ce que nous en faisons, puis nous parlons de la suite.</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="./demo.html"><span>{{ discovery.short }}</span><span class="arr">→</span></a>
+          <a class="btn" href="./contact.html"><span>Demander un devis</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft__credits">
+      <div>
+        <p class="cred dim">Production</p>
+        <p><a class="link" href="./realisations.html">Réalisations</a></p>
+        <p><a class="link" href="./offres.html">Offres &amp; tarifs</a></p>
+        <p><a class="link" href="./methode.html">Méthode</a></p>
+      </div>
+      <div>
+        <p class="cred dim">Commencer</p>
+        <p><a class="link" href="./demo.html">{{ discovery.short }}</a></p>
+        <p><a class="link" href="./contact.html">Devis &amp; rendez-vous</a></p>
+        <p><a class="link" href="./methode.html#tournage">Guide de tournage</a></p>
+      </div>
+      <div>
+        <p class="cred dim">Contact</p>
+        <p><a class="link" href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+        <!-- @if contact.phone --><p><a class="link" href="tel:{{ contact.phone }}">{{ contact.phone }}</a></p><!-- @endif -->
+        <p class="dim">{{ contact.city }}</p>
+      </div>
+      <div>
+        <p class="cred dim">Images</p>
+        <p class="ft__note dim">Les films présentés sont des démonstrations montées par {{ brand.name }} à partir de rushs libres de droits (<a class="link" href="https://www.pexels.com/fr-fr/license/" target="_blank" rel="noopener">licence Pexels</a>). Biens et personnes fictifs ou anonymes.</p>
+      </div>
+    </div>
+
+    <p class="ft__word" aria-hidden="true"><span class="it">{{ brand.name }}</span></p>
+
+    <div class="ft__bottom mono dim">
+      <span>© <span data-year>2026</span> {{ brand.name }} — {{ brand.baseline }}</span>
+      <a class="link" href="./mentions-legales.html">Mentions légales &amp; confidentialité</a>
+      <button type="button" class="link" data-top>Retour au début ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" data-mbar>
+  <a class="mbar__a" href="./demo.html">{{ discovery.short }}</a>
+  <a class="mbar__b" href="./contact.html">Devis</a>
+</div>
+
+<div class="player" data-player hidden role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+  <div class="player__stage">
+    <video class="player__video" playsinline preload="metadata"></video>
+  </div>
+  <div class="player__top">
+    <div>
+      <p class="cred" data-p-kind></p>
+      <p class="player__title it" data-p-title></p>
+    </div>
+    <button class="cred player__close" type="button" data-p-close>Fermer <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="player__bar">
+    <button class="player__play cred" type="button" data-p-play>Pause</button>
+    <span class="mono" data-p-time>00:00</span>
+    <div class="player__track" data-p-track role="slider" aria-label="Position dans la vidéo" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-p-fill></i></div>
+    <span class="mono dim" data-p-dur>00:00</span>
+    <span class="mono dim player__ratio" data-p-ratio></span>
+    <button class="cred" type="button" data-p-fs>Plein écran</button>
+  </div>
+  <p class="player__note mono dim" data-p-note></p>
+</div>
+
+<div class="cursor" aria-hidden="true" data-cursor><span class="cred">Lire</span></div>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>Mentions légales &amp; confidentialité — {{ brand.name }}</title>
+  <meta name="robots" content="noindex" />
+</head>
+<body data-page="legal">
+  <!-- @include header -->
+  <main id="contenu">
+    <header class="phead wrap">
+      <div class="seq"><span class="mono">ANNEXE</span><span class="cred dim">Informations légales</span></div>
+      <h1 class="d-1 phead__t">Mentions légales <em>&amp; confidentialité.</em></h1>
+    </header>
+    <section class="sec--tight wrap legal">
+      <p class="legal__todo mono">À COMPLÉTER AVANT LA MISE EN LIGNE&nbsp;: les champs entre crochets doivent être remplis avec les informations de votre entreprise.</p>
+
+      <h2 class="d-3">Éditeur du site</h2>
+      <p class="body">{{ brand.name }} — [forme juridique, capital social] — [adresse du siège] — SIREN [numéro] — RCS [ville] — TVA intracommunautaire [numéro]. Directeur de la publication&nbsp;: [nom]. Contact&nbsp;: <a class="link" href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p>
+
+      <h2 class="d-3">Hébergement</h2>
+      <p class="body">[Nom de l'hébergeur, adresse, téléphone].</p>
+
+      <h2 class="d-3">Propriété intellectuelle</h2>
+      <p class="body">Les textes, la mise en page et les montages vidéo de ce site sont la propriété de {{ brand.name }}. Les vidéos de démonstration sont réalisées à partir de rushs publiés sur Pexels sous la <a class="link" href="https://www.pexels.com/fr-fr/license/" target="_blank" rel="noopener">licence Pexels</a>, qui autorise leur modification et leur usage commercial. Références des clips utilisés&nbsp;: 7578546, 7578547, 7578550, 7578552 (Kindel Media), 855250, 10975123, 11630727, 15556052, 16106215, 16580831, 3773486, 5644364, 7842372, 7646611, 8814190. Les polices Bodoni Moda, Archivo et DM Mono sont distribuées sous licence SIL Open Font License.</p>
+
+      <h2 class="d-3" id="donnees">Données personnelles</h2>
+      <p class="body">Les informations transmises par les formulaires (nom, agence, coordonnées, liens vers vos fichiers, message) servent uniquement à répondre à votre demande et à réaliser les prestations commandées. Elles ne sont ni vendues ni cédées. Elles sont transmises à notre prestataire d'envoi de formulaires [nom du prestataire] et conservées au maximum trois ans après le dernier échange.</p>
+      <p class="body">Conformément au RGPD, vous pouvez accéder à vos données, les rectifier, les effacer ou vous opposer à leur traitement en écrivant à <a class="link" href="mailto:{{ contact.email }}">{{ contact.email }}</a>. Vous pouvez également adresser une réclamation à la CNIL.</p>
+
+      <h2 class="d-3">Rushs et fichiers confiés</h2>
+      <p class="body">Les rushs que vous nous transmettez servent exclusivement à produire vos vidéos. Ils ne sont jamais diffusés ni réutilisés à d'autres fins, et sont supprimés sur simple demande ou au plus tard [durée] après la livraison.</p>
+
+      <h2 class="d-3">Cookies</h2>
+      <p class="body">Ce site ne dépose aucun cookie publicitaire ni traceur de mesure d'audience. Si vous en ajoutez, un bandeau de consentement devra être mis en place.</p>
+    </section>
+  </main>
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

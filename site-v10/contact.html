@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>Contact, devis &amp; rendez-vous — {{ brand.name }}</title>
+  <meta name="description" content="Demandez un devis, prenez rendez-vous ou passez commande : production vidéo immobilière à distance pour agences." />
+</head>
+<body data-page="contact">
+  <!-- @include header -->
+  <main id="contenu">
+    <section class="demo contact wrap">
+      <div class="demo__intro">
+        <div class="seq"><span class="mono">BOBINE 05</span><span class="cred dim">Contact</span></div>
+        <h1 class="d-1 demo__t" data-split>Parlons de <em>vos prochains mandats.</em></h1>
+        <p class="lead">Un devis, un rendez-vous de quinze minutes ou une commande directe&nbsp;: choisissez ce qui vous convient. Nous répondons à chaque demande personnellement.</p>
+        <dl class="specs contact__specs">
+          <div><dt class="cred dim">E-mail</dt><dd><a class="link" href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>
+          <!-- @if contact.phone --><div><dt class="cred dim">Téléphone</dt><dd><a class="link" href="tel:{{ contact.phone }}">{{ contact.phone }}</a></dd></div><!-- @endif -->
+          <div><dt class="cred dim">Zone</dt><dd>{{ contact.city }}</dd></div>
+          <!-- @if bookingUrl --><div><dt class="cred dim">Agenda</dt><dd><a class="link" href="{{ bookingUrl }}" target="_blank" rel="noopener">Réserver un créneau en ligne →</a></dd></div><!-- @endif -->
+        </dl>
+        <div class="contact__disco">
+          <p class="cred dim">Pas encore convaincu&nbsp;?</p>
+          <p class="d-3">{{ discovery.title }}.</p>
+          <a class="link cred" href="./demo.html">Demander ma démo →</a>
+        </div>
+      </div>
+
+      <div class="demo__form">
+        <form class="form" data-form="Contact" novalidate>
+          <fieldset>
+            <legend class="d-2">Votre demande</legend>
+            <div class="chips chips--intent" role="radiogroup" aria-label="Type de demande">
+              <label><input type="radio" name="intention" value="devis" checked /><span>Demander un devis</span></label>
+              <label><input type="radio" name="intention" value="rdv" /><span>Prendre rendez-vous</span></label>
+              <label><input type="radio" name="intention" value="commande" /><span>Passer commande</span></label>
+            </div>
+            <div class="fields">
+              <label class="field"><span class="cred">Prénom et nom</span><input name="nom" required autocomplete="name" /></label>
+              <label class="field"><span class="cred">Agence</span><input name="agence" required autocomplete="organization" /></label>
+              <label class="field"><span class="cred">E-mail professionnel</span><input type="email" name="email" required autocomplete="email" /></label>
+              <label class="field"><span class="cred">Téléphone</span><input type="tel" name="telephone" autocomplete="tel" /></label>
+
+              <label class="field field--full" data-intent="devis commande"><span class="cred">Prestation ou formule</span>
+                <select name="offre">
+                  <!-- @services options -->
+                </select>
+              </label>
+              <label class="field" data-intent="devis"><span class="cred">Biens filmés par mois</span>
+                <select name="volume"><option>Moins de 2</option><option>2 à 5</option><option>6 à 10</option><option>Plus de 10</option></select>
+              </label>
+              <label class="field" data-intent="devis"><span class="cred">Vous filmez avec</span>
+                <select name="tournage"><option>Un smartphone</option><option>Un vidéaste</option><option>Un drone et une caméra</option><option>Pas encore de tournage</option></select>
+              </label>
+              <label class="field field--full" data-intent="commande"><span class="cred">Lien vers les rushs</span><input type="url" name="rushs" placeholder="https://" required /></label>
+              <label class="field" data-intent="rdv"><span class="cred">Vos disponibilités</span><input name="disponibilites" placeholder="Mardi matin, jeudi après 14 h…" required /></label>
+              <label class="field" data-intent="rdv"><span class="cred">Format</span>
+                <select name="format_rdv"><option>Visioconférence</option><option>Téléphone</option></select>
+              </label>
+              <label class="field field--full"><span class="cred">Votre message</span><textarea name="message" rows="4" placeholder="Le bien, l'échéance, ce que vous attendez de la vidéo…"></textarea></label>
+              <label class="check field--full"><input type="checkbox" name="rgpd" value="accepté" required /> <span>J'accepte que mes informations servent uniquement à traiter cette demande (<a class="link" href="./mentions-legales.html#donnees">confidentialité</a>).</span></label>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            </div>
+            <div class="form__nav"><span class="mono dim">{{ delivery.note }}</span><button class="btn btn--solid" type="submit"><span>Envoyer</span><span class="arr">→</span></button></div>
+          </fieldset>
+          <p class="form__status mono" data-form-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="form-ok" data-form-success hidden>
+          <p class="mono tally">MESSAGE REÇU</p>
+          <h2 class="d-1" tabindex="-1">Merci. <em>Nous revenons vers vous.</em></h2>
+          <p class="lead">Votre demande est entre nos mains. Nous vous répondons par e-mail avec les éléments demandés.</p>
+          <a class="btn" href="./realisations.html"><span>Voir les réalisations</span><span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

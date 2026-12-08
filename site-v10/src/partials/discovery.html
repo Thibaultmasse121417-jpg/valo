@@ -1,0 +1,24 @@
+<!-- @if discovery.enabled -->
+<section class="disco" aria-labelledby="d-title">
+  <div class="disco__media">
+    <video autoplay muted loop playsinline preload="none" poster="./media/reel-lumiere.jpg" data-lazy-video>
+      <source data-src="./media/reel-lumiere.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="disco__body wrap">
+    <div class="seq"><span class="mono">SÉQ. 08</span><span class="cred dim">Offre découverte</span></div>
+    <h2 id="d-title" class="d-1 disco__title" data-split>{{ discovery.title }}.</h2>
+    <p class="lead">{{ discovery.lead }}</p>
+    <div class="disco__print">
+      <p class="cred dim">Les conditions, noir sur blanc</p>
+      <ul class="mono">
+        <!-- @list discovery.conditions <li>$</li> -->
+      </ul>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--solid" href="./demo.html"><span>Demander ma démo</span><span class="arr">→</span></a>
+      <a class="btn" href="./contact.html#rdv"><span>Prendre rendez-vous</span></a>
+    </div>
+  </div>
+</section>
+<!-- @endif -->

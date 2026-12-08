@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- @include head -->
+  <title>Réalisations — {{ brand.name }}, post-production vidéo immobilière</title>
+  <meta name="description" content="Films cinématographiques, Reels, visites, présentations d'agents, publicités et formats réseaux : nos démonstrations de post-production immobilière." />
+</head>
+<body data-page="realisations">
+  <!-- @include header -->
+  <main id="contenu">
+    <header class="phead wrap">
+      <div class="seq"><span class="mono">BOBINE 02</span><span class="cred dim">Réalisations</span></div>
+      <h1 class="d-hero phead__t" data-split>Chaque film a <em>un usage.</em></h1>
+      <div class="phead__row grid">
+        <p class="lead">Un film de prestige pour lancer un mandat exclusif, un Reel pour les réseaux, une visite pour les portails. Voici comment nous traitons chacun de ces formats.</p>
+        <p class="phead__note mono dim">Démonstrations montées par {{ brand.name }} à partir de rushs libres de droits (Pexels). Biens, prix et personnes fictifs ou anonymes. Les noms de vidéastes et les références des clips sont indiqués sous chaque film.</p>
+      </div>
+    </header>
+
+    <section class="feature wrap" aria-label="Film à la une">
+      <button class="feature__frame" type="button" data-play="film-maison-de-verre" data-play-title="La Maison de verre" data-play-kind="Film cinématographique" data-play-ratio="2,39:1" data-play-note="Démonstration montée par {{ brand.name }} · Rushs : Kindel Media (Pexels)" data-cursor-play>
+        <video autoplay muted loop playsinline preload="none" poster="./media/film-maison-de-verre.jpg" data-lazy-video>
+          <source data-src="./media/film-maison-de-verre-sm.mp4" type="video/mp4" />
+        </video>
+      </button>
+      <div class="feature__cap grid">
+        <p class="mono"><span class="tally">À LA UNE</span> &nbsp;0:28 · 2,39:1 · Film cinématographique</p>
+        <h2 class="d-2">La Maison de verre</h2>
+        <p class="body">Le même bien que dans la comparaison avant/après. Le cadre cinémascope, l'étalonnage chaud et les cartons en Didone servent une seule idée&nbsp;: donner envie d'entrer.</p>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-label="Toutes les réalisations">
+      <!-- @films grid -->
+    </section>
+
+    <section class="sec--tight paper multi" aria-labelledby="mf">
+      <div class="wrap grid">
+        <div class="multi__head">
+          <p class="cred dim">Le même bien, trois fois</p>
+          <h2 id="mf" class="d-1" data-split>Un tournage, <em>plusieurs films.</em></h2>
+        </div>
+        <div class="multi__body">
+          <p class="lead">La Maison de verre, Lumière traversante et Résidence des Pins sont tirés des mêmes rushs. Une seule session de tournage dans le bien suffit à produire un film de prestige, une visite, un Reel et des formats courts pour toute la durée de commercialisation.</p>
+          <ul class="multi__list mono">
+            <li><span>16:9</span> Film cinématographique &amp; visite</li>
+            <li><span>9:16</span> Reel, story, présentation d'agent</li>
+            <li><span>4:5</span> Publicité Meta</li>
+            <li><span>1:1</span> Grille Instagram, Facebook</li>
+          </ul>
+          <a class="btn btn--ink btn--solid" href="./offres.html#packs"><span>Voir le pack Lancement de mandat</span><span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include footer -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
