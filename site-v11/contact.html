@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" id="top">
+<head>
+  <!-- @include head -->
+  <title>Contact — {{ brand.name }}</title>
+  <meta name="description" content="Demandez un devis, réservez un appel ou votre Reel offert : contactez le studio {{ brand.name }}." />
+</head>
+<body class="sc sc--solid" data-page="contact">
+  <!-- @include hd-salt -->
+  <main id="contenu">
+    <section class="sc-contact">
+      <div class="sc-contact__intro reveal">
+        <p class="sc-k">CONTACT</p>
+        <h1 class="sc-h1">Parlons de<br /><em>votre prochain bien.</em></h1>
+        <p class="sc-p">Un devis, un appel de quinze minutes ou votre premier Reel offert : dites-nous ce dont vous avez besoin. Nous répondons personnellement à chaque demande.</p>
+        <p class="sc-p">E — <a class="sc-u" href="mailto:{{ contact.email }}">{{ contact.email }}</a><br />{{ contact.zone }}</p>
+        <div class="sc-contact__imgs">
+          <img src="./media/c-bw.jpg" alt="Visite d'un bien avec une conseillère" />
+          <img src="./media/c-col.jpg" alt="Salle de bain ouverte sur le paysage" />
+        </div>
+      </div>
+      <div class="sc-contact__form reveal">
+        <form class="sc-form" data-form novalidate>
+          <div class="sc-f2">
+            <label class="sc-field"><span>Prénom *</span><input name="prenom" required autocomplete="given-name" /></label>
+            <label class="sc-field"><span>Nom *</span><input name="nom" required autocomplete="family-name" /></label>
+          </div>
+          <label class="sc-field"><span>Agence *</span><input name="agence" required autocomplete="organization" /></label>
+          <label class="sc-field"><span>E-mail *</span><input type="email" name="email" required autocomplete="email" /></label>
+          <label class="sc-field"><span>Téléphone</span><input type="tel" name="telephone" autocomplete="tel" /></label>
+          <label class="sc-field"><span>Votre demande *</span>
+            <select name="demande" required>
+              <option value="">Choisir…</option><option>Demander un devis</option><option>Réserver un appel</option><option>Recevoir mon Reel offert</option><option>Passer commande</option>
+            </select>
+          </label>
+          <label class="sc-field"><span>Prestation ou formule</span><select name="offre" data-offre><!-- @block offerOptions --></select></label>
+          <label class="sc-field"><span>Lien vers vos rushs</span><input type="url" name="rushs" placeholder="https://" /></label>
+          <label class="sc-field"><span>Message</span><textarea name="message" rows="5"></textarea></label>
+          <label class="sc-check"><input type="checkbox" name="rgpd" value="accepté" required /> <span>J'accepte que mes informations servent uniquement à traiter ma demande (<a class="sc-u" href="./mentions-legales.html#donnees">confidentialité</a>). *</span></label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <button class="sc-btn" type="submit">ENVOYER</button>
+          <p class="sc-form__status" data-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="sc-ok" data-ok hidden>
+          <h2 class="sc-h2">Merci. <em>Nous revenons vers vous très vite.</em></h2>
+          <p class="sc-p">Votre message est bien arrivé. Vous recevrez une réponse personnelle par e-mail.</p>
+          <a class="sc-link" href="./realisations.html">VOIR NOS FILMS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include ft-salt -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<section class="fh-band">
+  <video class="bgv" muted loop playsinline autoplay preload="metadata" poster="./media/band.jpg" data-src="./media/band.mp4"></video>
+  <div class="fh-band__in reveal">
+    <p>Les biens d'exception méritent mieux qu'une annonce.<br />Ils méritent d'être ressentis.</p>
+    <a class="pill pill--line" href="./contact.html">RÉSERVER UN APPEL PRIVÉ</a>
+  </div>
+</section>
+<footer class="fh-ft">
+  <div class="fh-ft__news reveal">
+    <h3>LE PRESTIGE NE SE MET PAS EN SCÈNE. IL SE RÉVÈLE.</h3>
+    <p>Recevez nos nouveaux films, nos coulisses de montage et nos offres réservées aux agences.</p>
+    <form class="fh-news" data-news><label class="sr" for="nl1">Votre e-mail</label><input id="nl1" type="email" name="email" placeholder="Votre adresse e-mail" required /><button type="submit">S'INSCRIRE</button></form>
+    <p class="fh-news__ok" data-news-ok hidden>Merci, votre inscription est bien prise en compte.</p>
+  </div>
+  <div class="fh-ft__cols">
+    <div><h4>DÉCOUVRIR</h4><a href="./index.html#studio">LE STUDIO</a><a href="./realisations.html">RÉALISATIONS</a><a href="./offres.html">OFFRES</a></div>
+    <div><h4>COMMENCER</h4><a href="./offres.html#decouverte">PREMIER REEL OFFERT</a><a href="./contact.html">DEMANDER UN DEVIS</a><a href="./contact.html">RÉSERVER UN APPEL</a></div>
+    <div><h4>CONTACT</h4><a href="mailto:{{ contact.email }}">{{ contact.email }}</a><span>{{ contact.zone }}</span></div>
+    <div><h4>LÉGAL</h4><a href="./mentions-legales.html">MENTIONS LÉGALES</a><a href="./mentions-legales.html#donnees">CONFIDENTIALITÉ</a></div>
+  </div>
+  <div class="fh-ft__bot"><span>© <span data-year>2026</span> {{ brand.name }}</span><span>Vidéos de démonstration réalisées à partir de rushs libres de droits (Pexels).</span></div>
+</footer>
+<a class="totop" href="#top" aria-label="Revenir en haut"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>

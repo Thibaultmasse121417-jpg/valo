@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr" id="top">
+<head>
+  <!-- @include head -->
+  <title>Mentions légales — {{ brand.name }}</title>
+  <meta name="robots" content="noindex" />
+</head>
+<body class="sc sc--solid">
+  <!-- @include hd-salt -->
+  <main id="contenu" class="sc-legal">
+    <h1 class="sc-h1">Mentions <em>légales</em></h1>
+    <p class="sc-legal__todo">À compléter avant la mise en ligne : les champs entre crochets.</p>
+    <h2 class="sc-h2 sc-h2--s">Éditeur</h2>
+    <p class="sc-p">{{ brand.name }} — [forme juridique, capital] — [adresse] — SIREN [numéro] — TVA [numéro]. Directeur de la publication : [nom]. Contact : <a class="sc-u" href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p>
+    <h2 class="sc-h2 sc-h2--s">Hébergement</h2>
+    <p class="sc-p">[Nom de l'hébergeur, adresse, téléphone].</p>
+    <h2 class="sc-h2 sc-h2--s">Images et vidéos</h2>
+    <p class="sc-p">Les vidéos et images présentées sont des démonstrations réalisées par {{ brand.name }} à partir de rushs publiés sur Pexels sous la <a class="sc-u" href="https://www.pexels.com/fr-fr/license/" target="_blank" rel="noopener">licence Pexels</a>, qui autorise leur modification et leur usage commercial. Références des clips : 7578546, 7578547, 7578550, 7578552 (Kindel Media), 855250, 10975123, 11630727, 15556052, 15887128, 16106215, 16580831, 3770033, 3773486, 5644364, 7533207, 7646611, 7817209, 7842372, 8814190, 8814208. Polices Jost, Cormorant Garamond et Aileron sous licence libre.</p>
+    <h2 class="sc-h2 sc-h2--s" id="donnees">Données personnelles</h2>
+    <p class="sc-p">Les informations transmises par les formulaires servent uniquement à répondre à votre demande et à réaliser les prestations commandées. Elles ne sont ni vendues ni cédées, sont transmises à notre prestataire d'envoi de formulaires [nom] et conservées au maximum trois ans après le dernier échange. Vous pouvez y accéder, les rectifier ou les supprimer en écrivant à <a class="sc-u" href="mailto:{{ contact.email }}">{{ contact.email }}</a>, et saisir la CNIL.</p>
+    <h2 class="sc-h2 sc-h2--s">Rushs confiés</h2>
+    <p class="sc-p">Les rushs transmis servent exclusivement à produire vos vidéos. Ils ne sont jamais diffusés ni réutilisés et sont supprimés sur simple demande ou au plus tard [durée] après la livraison.</p>
+    <h2 class="sc-h2 sc-h2--s">Cookies</h2>
+    <p class="sc-p">Ce site ne dépose aucun cookie publicitaire ni traceur de mesure d'audience.</p>
+  </main>
+  <!-- @include ft-salt -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
