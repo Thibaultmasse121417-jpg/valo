@@ -1,5 +1,7 @@
 # 30 messages personnalisés : les 30 prospects les mieux notés
 
+> **Remplacé** par `lancement/04-TOP10-ET-MESSAGES.md` (10 prospects reclassés, messages courts). Conservé pour mémoire.
+
 > **Rien n'a été envoyé.** Ces messages attendent votre accord, un par un.
 > Le classement vient de `prospects-usa-309.csv`. Le n° 19, Estate Motion, a été retiré car son site n'affiche aucun email public. Pick Three Photography, n° 31, prend sa place.
 

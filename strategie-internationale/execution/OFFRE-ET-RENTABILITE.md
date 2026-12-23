@@ -1,5 +1,7 @@
 # Offre de lancement et rentabilité (frais réels inclus)
 
+> **Chiffres corrigés** dans `lancement/02-RENTABILITE-CORRIGEE.md`. Le crédit de 29 $ ne s'applique plus qu'aux abonnements, et les plafonds des monteurs ont été recalculés. Ce document est conservé pour mémoire.
+
 Toutes les hypothèses sont modifiables dans `Execution-USA.xlsx`, onglet « Offre & rentabilité » (cellules jaunes). Les marges se recalculent dès que le prix monteur négocié est connu.
 
 ## 1. L'offre

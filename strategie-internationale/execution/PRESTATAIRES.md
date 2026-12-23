@@ -1,5 +1,7 @@
 # Prestataires commerciaux et monteurs : comparatif, test et négociation
 
+> **Sélection finale et plafonds corrigés** dans `lancement/03-PRESTATAIRES-SELECTION-ET-DEVIS.md` et `lancement/02-RENTABILITE-CORRIGEE.md`. Les plafonds de la section B5 ci-dessous sont **obsolètes**.
+
 > **Fiabilité des données.** Fiverr et Upwork bloquent l'accès automatisé : erreur 403, puis captcha « PXCR » même avec un vrai navigateur.
 > Les prix, notes et nombres d'avis ci-dessous viennent donc des **fiches indexées par les moteurs de recherche** en décembre 2026.
 > Ces fiches ont pu changer. Ouvrez chacune, connecté à votre compte, et vérifiez les quatre points du tableau « Vérifications » **avant tout achat**.

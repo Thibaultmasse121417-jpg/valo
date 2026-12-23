@@ -8,7 +8,10 @@ Dossier de pilotage, en français.
 | `CAMPAGNES-EN.md` | Séquences d'e-mails, LinkedIn et Instagram, script d'appel, objections, négociation, fiche tarifaire (textes en anglais, notes en français) |
 | `OPERATIONS.md` | Processus de la commande à la livraison, brief monteur, contrôle qualité, automatisations, annonces de recrutement, contrat de marque blanche |
 | `Cockpit-Estalia.xlsx` | Tableau de bord, hypothèses, projection sur 24 mois, commandes, CRM, prospects, prestataires, budget |
-| **`execution/PLAN-ACTION.md`** | **Commencez ici.** Ce qui a été fait, ce qui reste à faire, les accès nécessaires, les règles de conformité (CAN-SPAM, TCPA, RGPD) |
+| **`lancement/01-ACTIONS-CHRONOLOGIQUES.md`** | **Commencez ici (lancement commercial).** Les actions jour par jour, avec les liens directs et les accords à donner |
+| `lancement/02` à `05` | Rentabilité corrigée, 2 monteurs et 2 commerciaux avec leurs demandes de devis, Top 10 et messages, procédure de vente pour le commercial |
+| `POUR-CHATGPT-LANCEMENT.md` | Le dossier complet à transmettre à ChatGPT |
+| `execution/PLAN-ACTION.md` | Phase de préparation : Ce qui a été fait, ce qui reste à faire, les accès nécessaires, les règles de conformité (CAN-SPAM, TCPA, RGPD) |
 | `execution/Execution-USA.xlsx` | 309 prospects notés, Top 30, CRM, rentabilité de l'offre, prestataires, test commercial, tests monteurs, budget 500 € |
 | `execution/prospects-usa-309.csv` | La base de 309 prospects, à importer dans un CRM |
 | `execution/MESSAGES-TOP30.md` | 30 emails individuels en anglais, une relance, le pied de message conforme |
