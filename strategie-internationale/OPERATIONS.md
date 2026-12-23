@@ -1,5 +1,7 @@
 # Opérations : de la commande à la livraison
 
+> **Mise à jour du 23/12/2026.** Pendant la phase pilote, aucun délai de 24 h ni livraison « overnight » n'est promis : on garantit 3 jours ouvrés et on vise 48 h. L'offre de lancement a changé : premier montage à $29, pack de 3 vidéos à $249, abonnements à $790, $1 850 et $3 250. Les messages à jour sont dans `execution/MESSAGES-TOP30.md` et `execution/OFFRE-ET-RENTABILITE.md`.
+
 Pilotage en français. Les blocs en anglais sont à copier tels quels vers les clients, les monteurs ou les commerciaux.
 
 ---
@@ -88,7 +90,7 @@ Gardez les 2 meilleurs.
 ```
 Hi {{first_name}}, thanks for the upload! Before we start: we're missing
 {{missing_item}}. Could you add it to the same folder? We'll start as soon
-as it's in and still deliver within 24h of receiving it.
+as it's in and still deliver within 3 business days of receiving it.
 ```
 
 ### C2. Livraison (EN)
@@ -137,7 +139,7 @@ Elles sont décrites pas à pas. Je ne les ai **pas activées** : il faut d'abor
 Appointment setter: real estate photographers (US), commission-based
 
 We're a white-label real estate video editing studio. We need a native or
-fluent US English caller to book 15-minute demo calls (or free test edits)
+fluent US English caller to book 15-minute demo calls (or $29 test edits)
 with real estate photographers and videographers in the US.
 
 You'll get: a lead list, call script, objection handling, CRM access.
@@ -187,7 +189,7 @@ Pour le contrat avec un photographe client. **À faire relire par un juriste.**
 1. **Confidentialité.** Estalia ne contacte jamais directement les agents du photographe et n'utilise pas ses vidéos dans son portfolio sans accord écrit.
 2. **Propriété.** Les rushs et le montage final appartiennent au photographe dès le paiement.
 3. **Musique.** Elle est fournie sous licence commerciale ; l'identifiant du morceau est remis avec chaque livraison.
-4. **Délais.** 24 h dans les formules, 48 h à l'unité. Au-delà de 12 h de retard du fait d'Estalia, le crédit est offert.
+4. **Délais.** Pendant le pilote : 3 jours ouvrés garantis, 48 h visés. Un délai de 24 h ne sera proposé qu'après 10 livraisons consécutives à l'heure. Au-delà de 1 jour ouvré de retard du fait d'Estalia, le crédit est offert.
 5. **Retouches.** 2 séries incluses ; au-delà, 25 $ par série.
 6. **Paiement.** Les formules se paient d'avance chaque mois. Les crédits non utilisés sont reportés d'un mois seulement.
 7. **Résiliation.** Sans engagement de durée, avec un préavis de 15 jours avant la date de renouvellement.

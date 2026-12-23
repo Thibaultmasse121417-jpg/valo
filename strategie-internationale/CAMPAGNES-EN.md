@@ -1,5 +1,7 @@
 # Campagnes commerciales — marché américain
 
+> **Mise à jour du 23/12/2026.** Pendant la phase pilote, aucun délai de 24 h ni livraison « overnight » n'est promis : on garantit 3 jours ouvrés et on vise 48 h. L'offre de lancement a changé : premier montage à $29, pack de 3 vidéos à $249, abonnements à $790, $1 850 et $3 250. Les messages à jour sont dans `execution/MESSAGES-TOP30.md` et `execution/OFFRE-ET-RENTABILITE.md`.
+
 Les textes à envoyer sont en anglais. Chaque bloc est précédé d'une note en français qui dit à quoi il sert et quand l'utiliser.
 
 **Variables à remplacer avant envoi :**
@@ -74,7 +76,7 @@ get those hours back for more shoots.
 If you're turning down video work because of editing time, that's exactly
 the problem we solve.
 
-Free test edit, no commitment: just reply "test" and I'll send the upload link.
+$29 test edit (credited on your first order): just reply "test" and I'll send the upload link.
 
 {{sender}}
 ```
@@ -86,7 +88,7 @@ Objet : `closing the loop`
 Hi {{first_name}},
 
 I'll stop here so I don't clutter your inbox. If editing capacity ever becomes
-a bottleneck, especially in spring season, the free test edit stands.
+a bottleneck, especially in spring season, the $29 test edit stands.
 
 All the best with the season,
 {{sender}}
@@ -110,7 +112,7 @@ where a cinematic film does more than photos to make buyers feel it.
 We're Estalia, a post-production studio for luxury real estate. We turn the
 footage your photographer already shoots (or even your own phone clips) into
 a signature film, Reels for Instagram and a short teaser, delivered within
-24 hours.
+3 business days.
 
 Would a 2-minute sample of what we'd do with this listing be useful?
 
@@ -164,8 +166,8 @@ great work in {{city}}.
 
 ```
 Thanks for connecting, {{first_name}}. Quick question: do you edit your
-listing videos in-house, or outsource them? We do white-label edits with
-overnight turnaround, so I'm curious how others handle it.
+listing videos in-house, or outsource them? We do white-label edits for
+real estate photographers, so I'm curious how others handle it.
 ```
 
 **Message Instagram (photographe)**
@@ -173,7 +175,7 @@ overnight turnaround, so I'm curious how others handle it.
 ```
 Love the twilight shots on your last listing! Quick question: who handles
 your video edits? We edit listing videos and Reels for photographers,
-white-label, delivered overnight. Happy to do a free test edit if you're
+white-label, in your style. Happy to do a $29 test edit if you're
 ever curious.
 ```
 
@@ -191,7 +193,7 @@ worth continuing?"
 
 REASON
 "We edit listing videos for real estate photographers, under their brand,
-with overnight delivery. I'm calling because I saw {{company}} offers video
+in their own style. I'm calling because I saw {{company}} offers video
 and I wanted to ask: who does your editing today?"
 
 LISTEN, then branch:
@@ -209,7 +211,7 @@ test so you can compare."
 C) "We don't do video"
 "Is that because agents don't ask for it, or because of the editing time?
 ... A lot of photographers add video once editing isn't on their plate. If
-you ever want to test it, the first edit is free."
+you ever want to test it, the first edit is $29, credited on your first order."
 
 CLOSE
 "Easiest next step: I send you an upload link, you drop the footage from your
@@ -227,9 +229,9 @@ LOG in the CRM: outcome, next step, date.
 
 1. **(2 min)** "What does your video workflow look like today?" Écoutez.
 2. **(3 min)** Montrez 2 démonstrations : une vidéo d'annonce et un Reel. Dites honnêtement : "These are demo edits from stock footage."
-3. **(3 min)** Expliquez le processus : envoi des rushs → livraison sous 24 h → 2 séries de retouches → export dans tous les formats.
+3. **(3 min)** Expliquez le processus : envoi des rushs → livraison sous 3 jours ouvrés (48 h visés) → 2 séries de retouches → export dans tous les formats.
 4. **(3 min)** Présentez les formules (section 8), en commençant par **Pro**.
-5. **(2 min)** "Let's start with a free test edit on your next shoot. If you like it, we set up the plan that fits your volume."
+5. **(2 min)** "Let's start with a $29 test edit on your next shoot. If you like it, we set up the plan that fits your volume."
 6. **(2 min)** Fixez une date : "When's your next video shoot?"
 
 ---
@@ -238,16 +240,16 @@ LOG in the CRM: outcome, next step, date.
 
 | Objection | Réponse (EN) | Note FR |
 |---|---|---|
-| "Too expensive, I pay $40 on Fiverr." | "That makes sense if it works for you. The difference is consistency: same editor, same style, your brand guidelines, guaranteed overnight turnaround, two revision rounds. Try one free edit and compare side by side." | Ne baissez pas le prix : proposez la comparaison. |
+| "Too expensive, I pay $40 on Fiverr." | "That makes sense if it works for you. The difference is consistency: same editor, same style, your brand guidelines, a committed turnaround, two revision rounds. Try one $29 test edit and compare side by side." | Ne baissez pas le prix : proposez la comparaison. |
 | "I edit myself, it's fine." | "Totally. What would you do with 3 extra hours per listing? Most photographers use that time for another shoot, which pays far more than our fee." | Parlez de temps et de marge. |
-| "Quality worries me." | "Fair, which is why the first edit is free and you get two revision rounds on every video." | Le test gratuit lève l'objection. |
+| "Quality worries me." | "Fair, which is why the first edit is only $29, credited on your next order, and you get two revision rounds on every video." | Le test gratuit lève l'objection. |
 | "Who are your clients?" | "We're a new studio, so the work speaks first. Here are our demo edits, and the test edit is on your own footage." | **Ne jamais inventer de clients.** |
-| "You're in Europe, what about communication?" | "Everything runs by email and a shared upload link, and the time difference is actually what makes overnight delivery possible." | Le fuseau horaire est un argument, pas un problème. |
+| "You're in Europe, what about communication?" | "Everything runs by email and a shared upload link, and we work while you sleep, so edits are often waiting for you in the morning." (ne pas le promettre avant 10 livraisons à l'heure) | Le fuseau horaire est un argument, pas un problème. |
 | "I don't have enough volume." | "No problem. Pay per video, no plan needed. Plans only make sense from about 10 videos a month." | Laissez la porte ouverte. |
 | "Can you shoot too?" | "We're editing-only, so we never compete with you for your agents. That's why photographers trust us with their clients." | La marque blanche rassure. |
 | "Send me info." | "Sure. Would it be more useful if I sent the upload link so you can test on your next shoot?" | Ramenez vers une action concrète. |
 | "What about music rights?" | "Every track comes from a commercial license that covers MLS, websites and social media." | Vérifiez la licence avec chaque monteur. |
-| "I need it faster than 24h." | "We have a 12-hour rush option, included 5 times a month on the Scale plan." | Option payante. |
+| "I need it in 24h." | "During our pilot we commit to 3 business days and usually deliver in 48 hours. We'll only promise 24 hours once we've proven it on your files." | Pas de 24 h avant 10 livraisons à l'heure. |
 
 ---
 
@@ -274,7 +276,7 @@ LOG in the CRM: outcome, next step, date.
 
 ```
 ESTALIA STUDIO · White-label real estate video editing
-Your brand. Our edit. Delivered overnight.
+Your brand. Our edit. Your style.
 
 PAY PER VIDEO
   Vertical Reel (30-60s) ............... $49
@@ -294,9 +296,9 @@ EVERY EDIT INCLUDES
   · Color grading, stabilization, licensed music
   · 16:9, 9:16 and 1:1 exports
   · Two revision rounds
-  · 24-hour turnaround (48h pay-per-video)
+  · 3-business-day turnaround during pilot (48h target)
 
-FIRST EDIT FREE · No contract · Cancel anytime
+FIRST EDIT $29 (credited on your next order) · 3-PACK $249 · Cancel anytime
 ```
 
 ---
